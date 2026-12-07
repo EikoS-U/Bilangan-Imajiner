@@ -44,6 +44,22 @@
       scrollbar-width: none;
     }
 
+    /* Scrollbar ramping untuk panel penjelasan kanan */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #F3EFE6;
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
     /* Kanvas interaktif */
     .sim-canvas {
       width: 100%;
@@ -105,34 +121,34 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- HEADER & NAVIGASI BAB -->
+  <!-- HEADER & NAVIGASI BAB (PADAT) -->
   <header class="sticky top-0 z-30 bg-[#FAF8F2]/95 backdrop-blur border-b border-[#E2DBD0]">
-    <div class="max-w-7xl mx-auto px-4 py-3 sm:py-4">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+    <div class="max-w-[1480px] mx-auto px-3 py-2 sm:py-2.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
         <div>
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-violet-600 text-white font-bold text-sm shadow-sm">i</span>
-            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-violet-600 text-white font-bold text-xs shadow-sm">i</span>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900">
               Jalan Bilangan Imajiner: Geometri Kuno hingga Fisika Kuantum
             </h1>
           </div>
-          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+          <p class="text-[11px] sm:text-xs text-slate-600">
             Visualisasi interaktif dari geometri kubik kuno hingga fungsi gelombang kuantum Schrödinger
           </p>
         </div>
 
         <!-- Navigasi 4 Bab -->
-        <nav class="flex gap-1.5 overflow-x-auto no-scrollbar bg-[#F3EFE6] p-1.5 rounded-xl border border-[#E2DBD0]" aria-label="Pilih Bab Simulasi">
-          <button class="tab-btn active shrink-0 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 border border-transparent transition-all" data-tab="bab1">
+        <nav class="flex gap-1 overflow-x-auto no-scrollbar bg-[#F3EFE6] p-1 rounded-xl border border-[#E2DBD0]" aria-label="Pilih Bab Simulasi">
+          <button class="tab-btn active shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 border border-transparent transition-all" data-tab="bab1">
             1. Geometri Kuadrat &amp; Kubik
           </button>
-          <button class="tab-btn shrink-0 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 border border-transparent transition-all" data-tab="bab2">
+          <button class="tab-btn shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 border border-transparent transition-all" data-tab="bab2">
             2. Paradoks Cardano &amp; Bombelli
           </button>
-          <button class="tab-btn shrink-0 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 border border-transparent transition-all" data-tab="bab3">
+          <button class="tab-btn shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 border border-transparent transition-all" data-tab="bab3">
             3. Rotasi i &amp; Rumus Euler
           </button>
-          <button class="tab-btn shrink-0 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 border border-transparent transition-all" data-tab="bab4">
+          <button class="tab-btn shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 border border-transparent transition-all" data-tab="bab4">
             4. Gelombang Schrödinger
           </button>
         </nav>
@@ -141,118 +157,152 @@
   </header>
 
   <!-- KONTEN UTAMA -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-5">
+  <main class="flex-1 max-w-[1480px] w-full mx-auto px-3 py-3">
 
     <!-- ===================================================================== -->
     <!-- BAB 1: GEOMETRI MELENGKAPKAN KUADRAT (2D) & KUBUS TARTAGLIA (3D)       -->
     <!-- ===================================================================== -->
-    <section id="panel-bab1" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-      <!-- Area Visualisasi -->
-      <div class="lg:col-span-8 bg-white rounded-2xl border border-[#E2DBD0] p-4 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div class="flex items-center gap-2">
-            <button id="b1Mode2D" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-violet-600 text-white shadow-sm transition">
-              2D: Kuadrat (x&sup2; + bx = c)
-            </button>
-            <button id="b1Mode3D" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#F3EFE6] text-slate-700 hover:bg-slate-200 transition">
-              3D: Kubus Tartaglia (x&sup3; + px = q)
-            </button>
-          </div>
-          <span id="b1CanvasHint" class="text-xs text-slate-500 font-medium">
-            Gunakan tombol langkah di kanan untuk melihat animasi pemotongan bangun
-          </span>
-        </div>
-
-        <div class="relative w-full h-[380px] sm:h-[460px]">
-          <canvas id="canvasBab1" class="sim-canvas"></canvas>
-        </div>
-
-        <!-- Narasi Langkah Dinamis di bawah kanvas -->
-        <div id="b1NarrativeBox" class="mt-3 p-3.5 rounded-xl bg-[#F3EFE6] border border-[#E2DBD0] text-sm text-slate-700">
-          Memuat narasi geometri...
-        </div>
-      </div>
-
-      <!-- Panel Kontrol Bab 1 -->
-      <div class="lg:col-span-4 bg-white rounded-2xl border border-[#E2DBD0] p-4 shadow-sm space-y-4">
+    <section id="panel-bab1" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-start">
+      <!-- 1. BLOK KIRI: KONTROL PANEL & NILAI PARAMETER -->
+      <div class="lg:col-span-3 bg-white rounded-xl border border-[#E2DBD0] p-3 shadow-sm space-y-2.5">
         <div>
-          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Kontrol Animasi Langkah</h2>
-          <div class="grid grid-cols-3 gap-2">
-            <button id="b1PrevStep" class="px-3 py-2 rounded-xl bg-[#F3EFE6] hover:bg-slate-200 text-slate-800 font-semibold text-xs sm:text-sm transition">
+          <h2 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Kontrol Panel Animasi</h2>
+          <div class="grid grid-cols-3 gap-1">
+            <button id="b1PrevStep" class="px-2 py-1.5 rounded-lg bg-[#F3EFE6] hover:bg-slate-200 text-slate-800 font-semibold text-xs transition">
               &larr; Mundur
             </button>
-            <button id="b1PlayStep" class="px-3 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition">
-              Putar Otomatis
+            <button id="b1PlayStep" class="px-2 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-semibold text-xs shadow-sm transition">
+              Putar
             </button>
-            <button id="b1NextStep" class="px-3 py-2 rounded-xl bg-[#F3EFE6] hover:bg-slate-200 text-slate-800 font-semibold text-xs sm:text-sm transition">
+            <button id="b1NextStep" class="px-2 py-1.5 rounded-lg bg-[#F3EFE6] hover:bg-slate-200 text-slate-800 font-semibold text-xs transition">
               Lanjut &rarr;
             </button>
           </div>
           <!-- Indikator Step Pills -->
-          <div id="b1StepIndicators" class="grid grid-cols-4 gap-1.5 mt-2.5">
-            <div class="b1-pill text-center py-1 rounded-lg text-xs font-bold bg-violet-600 text-white">1. Bentuk</div>
-            <div class="b1-pill text-center py-1 rounded-lg text-xs font-bold bg-[#F3EFE6] text-slate-500">2. Belah</div>
-            <div class="b1-pill text-center py-1 rounded-lg text-xs font-bold bg-[#F3EFE6] text-slate-500">3. Lengkapi</div>
-            <div class="b1-pill text-center py-1 rounded-lg text-xs font-bold bg-[#F3EFE6] text-slate-500">4. Solusi</div>
+          <div id="b1StepIndicators" class="grid grid-cols-2 gap-1 mt-1.5">
+            <div class="b1-pill text-center py-1 rounded-md text-[11px] font-bold bg-violet-600 text-white">1. Bentuk</div>
+            <div class="b1-pill text-center py-1 rounded-md text-[11px] font-bold bg-[#F3EFE6] text-slate-500">2. Belah</div>
+            <div class="b1-pill text-center py-1 rounded-md text-[11px] font-bold bg-[#F3EFE6] text-slate-500">3. Lengkapi</div>
+            <div class="b1-pill text-center py-1 rounded-md text-[11px] font-bold bg-[#F3EFE6] text-slate-500">4. Solusi</div>
           </div>
         </div>
 
         <!-- Kontrol Parameter 2D -->
-        <div id="b1Controls2D" class="space-y-3 pt-3 border-t border-[#E2DBD0]">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Parameter Persamaan Kuadrat</h3>
+        <div id="b1Controls2D" class="space-y-2 pt-2 border-t border-[#E2DBD0]">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Parameter Kuadrat (2D)</h3>
           <div>
-            <div class="flex justify-between text-xs font-semibold mb-1">
-              <span>Koefisien b (lebar persegi panjang)</span>
+            <div class="flex justify-between text-xs font-semibold mb-0.5">
+              <span>Koefisien b</span>
               <span id="b1ValB" class="font-mono-math text-blue-700">26</span>
             </div>
             <input type="range" id="b1SliderB" min="4" max="30" step="2" value="26" />
           </div>
           <div>
-            <div class="flex justify-between text-xs font-semibold mb-1">
-              <span>Konstanta c (total luas awal)</span>
+            <div class="flex justify-between text-xs font-semibold mb-0.5">
+              <span>Konstanta c</span>
               <span id="b1ValC" class="font-mono-math text-emerald-700">27</span>
             </div>
             <input type="range" id="b1SliderC" min="5" max="80" step="1" value="27" />
           </div>
-          <button id="b1ResetVideo2D" class="w-full py-2 rounded-xl bg-[#F3EFE6] hover:bg-slate-200 text-xs font-semibold text-slate-700 transition">
-            Gunakan Contoh Video: x&sup2; + 26x = 27
+          <button id="b1ResetVideo2D" class="w-full py-1.5 px-2 rounded-lg bg-[#F3EFE6] hover:bg-slate-200 text-[11px] font-semibold text-slate-700 transition">
+            Contoh Video: x&sup2; + 26x = 27
           </button>
         </div>
 
         <!-- Kontrol Parameter 3D -->
-        <div id="b1Controls3D" class="hidden space-y-3 pt-3 border-t border-[#E2DBD0]">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Contoh Kubik Tertekan (Tartaglia)</h3>
-          <div class="grid grid-cols-2 gap-2">
-            <button class="b1-preset-3d px-2.5 py-2 rounded-xl bg-violet-50 border border-violet-200 text-violet-800 text-xs font-bold" data-p="9" data-q="26">
+        <div id="b1Controls3D" class="hidden space-y-2 pt-2 border-t border-[#E2DBD0]">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Preset Kubik Tertekan (3D)</h3>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button class="b1-preset-3d px-2 py-1.5 rounded-lg bg-violet-50 border border-violet-200 text-violet-800 text-[11px] font-bold" data-p="9" data-q="26">
               x&sup3; + 9x = 26
             </button>
-            <button class="b1-preset-3d px-2.5 py-2 rounded-xl bg-[#F3EFE6] border border-[#E2DBD0] text-slate-700 text-xs font-bold" data-p="6" data-q="20">
+            <button class="b1-preset-3d px-2 py-1.5 rounded-lg bg-[#F3EFE6] border border-[#E2DBD0] text-slate-700 text-[11px] font-bold" data-p="6" data-q="20">
               x&sup3; + 6x = 20
             </button>
           </div>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            <strong>Seret kanvas 3D</strong> untuk memutar kubus. Tartaglia membagi volume tambahan menjadi 6 prisma (volume <span class="font-mono-math">3xyz = px</span>) dan 1 kubus sudut <span class="font-mono-math">y&sup3;</span>.
+          <p class="text-[11px] text-slate-500 leading-snug">
+            <strong>Seret kanvas 3D</strong> di tengah untuk memutar sudut pandang kubus.
           </p>
         </div>
 
-        <!-- Kotak Hasil Perhitungan -->
-        <div class="p-3.5 rounded-xl bg-slate-900 text-slate-100 space-y-1.5 text-xs sm:text-sm">
-          <div class="flex justify-between">
-            <span class="text-slate-400">Persamaan:</span>
-            <span id="b1EqReadout" class="font-mono-math font-bold text-amber-300">x&sup2; + 26x = 27</span>
+        <!-- Nilai Parameter & Hasil -->
+        <div class="pt-2 border-t border-[#E2DBD0]">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Nilai Parameter &amp; Hasil</h3>
+          <div class="p-2.5 rounded-lg bg-slate-900 text-slate-100 space-y-1 text-[11px]">
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-400">Persamaan:</span>
+              <span id="b1EqReadout" class="font-mono-math font-bold text-amber-300 text-right">x&sup2; + 26x = 27</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-400">Penambah:</span>
+              <span id="b1AddReadout" class="font-mono-math font-semibold text-blue-300 text-right">+ 13&sup2; = +169</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-400">Akar Positif:</span>
+              <span id="b1RootPosReadout" class="font-mono-math font-bold text-emerald-400 text-right">x = 1.00</span>
+            </div>
+            <div class="flex justify-between gap-2 pt-1 border-t border-slate-700">
+              <span class="text-slate-400">Akar Negatif:</span>
+              <span id="b1RootNegReadout" class="font-mono-math text-rose-400 text-right">x = -27.00</span>
+            </div>
           </div>
-          <div class="flex justify-between">
-            <span class="text-slate-400">Penambah Lengkap:</span>
-            <span id="b1AddReadout" class="font-mono-math font-semibold text-blue-300">+ 13&sup2; = +169</span>
+        </div>
+      </div>
+
+      <!-- 2. BLOK TENGAH: SIMULASI ANIMASI -->
+      <div class="lg:col-span-6 bg-white rounded-xl border border-[#E2DBD0] p-3 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
+          <div class="flex flex-wrap items-center gap-1">
+            <button id="b1Mode2D" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-violet-600 text-white shadow-sm transition">
+              2D: Kuadrat (x&sup2; + bx = c)
+            </button>
+            <button id="b1Mode3D" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#F3EFE6] text-slate-700 hover:bg-slate-200 transition">
+              3D: Kubus Tartaglia (x&sup3; + px = q)
+            </button>
           </div>
-          <div class="flex justify-between">
-            <span class="text-slate-400">Akar Geometri (Positif):</span>
-            <span id="b1RootPosReadout" class="font-mono-math font-bold text-emerald-400">x = 1.00</span>
+          <span id="b1CanvasHint" class="text-[11px] text-slate-500 font-medium">
+            Animasi pemotongan bangun
+          </span>
+        </div>
+
+        <div class="relative w-full h-[350px] sm:h-[425px]">
+          <canvas id="canvasBab1" class="sim-canvas"></canvas>
+        </div>
+      </div>
+
+      <!-- 3. BLOK KANAN: PENJELASAN PENTING & KETERANGAN LENGKAP (SCROLLABLE) -->
+      <div class="lg:col-span-3 bg-white rounded-xl border border-[#E2DBD0] p-3 shadow-sm lg:max-h-[490px] overflow-y-auto custom-scroll space-y-2.5">
+        <div class="flex items-center justify-between gap-1 border-b border-[#E2DBD0] pb-1.5">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Penjelasan &amp; Konsep Utama</h3>
+          <span class="text-[10px] font-medium text-violet-700 bg-violet-50 px-1.5 py-0.5 rounded">Gulir &darr;</span>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-bold text-slate-700 mb-1">Langkah Aktif</div>
+          <div id="b1NarrativeBox" class="p-2.5 rounded-lg bg-[#F3EFE6] border border-[#E2DBD0] text-xs text-slate-700 leading-relaxed">
+            Memuat narasi geometri...
           </div>
-          <div class="flex justify-between pt-1 border-t border-slate-700">
-            <span class="text-slate-400">Akar Terabaikan (Negatif):</span>
-            <span id="b1RootNegReadout" class="font-mono-math text-rose-400">x = -27.00</span>
-          </div>
+        </div>
+
+        <div class="p-2.5 rounded-lg bg-violet-50/80 border border-violet-200 text-xs space-y-1">
+          <div class="font-bold text-violet-950">Inti Gagasan Geometri</div>
+          <p class="text-slate-700 leading-relaxed text-[11px]">
+            Melengkapkan kuadrat (2D) dan menyusun ulang prisma kubus (3D) mengubah persamaan aljabar menjadi bangun simetris utuh sehingga panjang rusuk <span class="font-mono-math font-semibold">x</span> dapat dihitung langsung lewat akar kuadrat atau akar pangkat tiga.
+          </p>
+        </div>
+
+        <div class="p-2.5 rounded-lg bg-white border border-[#E2DBD0] space-y-1">
+          <h4 class="text-xs font-bold text-slate-900">Mengapa Matematikawan Kuno Menolak Bilangan Negatif?</h4>
+          <p class="text-[11px] text-slate-600 leading-relaxed">
+            Selama ribuan tahun, aljabar selalu dikaitkan langsung dengan pengukuran benda fisik nyata seperti panjang sisi, luas tanah, dan volume wadah. Karena mustahil membayangkan sebuah persegi memiliki panjang sisi <span class="font-mono-math">-27</span>, akar negatif diabaikan begitu saja. Prinsip geometri yang sama diperluas oleh <strong>Niccol&ograve; Tartaglia</strong> ke ruang 3 dimensi untuk memecahkan persamaan kubik tertekan (<span class="font-mono-math">x&sup3; + px = q</span>).
+          </p>
+        </div>
+
+        <div class="p-2.5 rounded-lg bg-[#F3EFE6] border border-[#E2DBD0] space-y-1">
+          <h4 class="text-xs font-bold text-slate-800">Hubungan Aljabar 3D Tartaglia</h4>
+          <p class="text-[11px] text-slate-700 leading-relaxed">
+            Dengan memisalkan rusuk kubus besar <span class="font-mono-math">z = x + y</span>, identitas volume kubus utuh memenuhi <span class="font-mono-math">z&sup3; = x&sup3; + 3xy(x + y) + y&sup3; = x&sup3; + 3xyz + y&sup3;</span>. Ketika enam prisma tambahan disusun ulang membentuk balok <span class="font-mono-math">3yz &middot; x = px</span> dan dilengkapi sudut <span class="font-mono-math">+y&sup3;</span>, persamaan kubik tertekan berubah menjadi persamaan kuadrat dalam <span class="font-mono-math">y&sup3;</span>.
+          </p>
         </div>
       </div>
     </section>
@@ -260,92 +310,120 @@
     <!-- ===================================================================== -->
     <!-- BAB 2: PARADOKS CARDANO & TEROBOSAN BOMBELLI (x^3 = 15x + 4)          -->
     <!-- ===================================================================== -->
-    <section id="panel-bab2" class="tab-panel hidden grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-      <div class="lg:col-span-8 bg-white rounded-2xl border border-[#E2DBD0] p-4 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h2 class="text-sm font-bold text-slate-800">
-            Kasus <span class="font-mono-math text-violet-700">x&sup3; = 15x + 4</span>: Kurva Real vs Penjumlahan Vektor Konjugat
-          </h2>
-          <div class="flex items-center gap-3 text-xs font-semibold">
-            <span class="flex items-center gap-1 text-blue-700"><span class="w-2.5 h-2.5 rounded-full bg-blue-700 inline-block"></span>Komponen Real</span>
-            <span class="flex items-center gap-1 text-red-600"><span class="w-2.5 h-2.5 rounded-full bg-red-600 inline-block"></span>Komponen Imajiner (&plusmn;i)</span>
-          </div>
-        </div>
-
-        <div class="relative w-full h-[380px] sm:h-[460px]">
-          <canvas id="canvasBab2" class="sim-canvas"></canvas>
-        </div>
-
-        <div id="b2NarrativeBox" class="mt-3 p-3.5 rounded-xl bg-[#F3EFE6] border border-[#E2DBD0] text-sm text-slate-700">
-          Memuat penjelasan langkah Bombelli...
-        </div>
-      </div>
-
-      <!-- Panel Kontrol Bab 2 -->
-      <div class="lg:col-span-4 bg-white rounded-2xl border border-[#E2DBD0] p-4 shadow-sm space-y-4">
-        <!-- Pengantar Masalah Persamaan Kubik -->
-        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 space-y-1.5 text-xs">
-          <div class="font-bold text-amber-950 flex items-center gap-1.5">
-            <span>&#9888;&#65039;</span>
-            <span>Ada Masalah Apa dengan x&sup3; = 15x + 4?</span>
-          </div>
-          <p class="text-slate-700 leading-relaxed">
-            Dengan substitusi sederhana, <strong>x = 4</strong> jelas merupakan solusi nyata yang benar (<span class="font-mono-math">4&sup3; = 64</span> dan <span class="font-mono-math">15(4) + 4 = 64</span>). Namun, ketika persamaan ini dimasukkan ke rumus kubik Cardano, justru muncul <strong>&radic;-121</strong> (akar kuadrat bilangan negatif) yang dianggap sebagai &ldquo;luas persegi negatif&rdquo; yang mustahil!
-          </p>
-        </div>
-
+    <section id="panel-bab2" class="tab-panel hidden grid-cols-1 lg:grid-cols-12 gap-2.5 items-start">
+      <!-- 1. BLOK KIRI: KONTROL PANEL & NILAI PARAMETER -->
+      <div class="lg:col-span-3 bg-white rounded-xl border border-[#E2DBD0] p-3 shadow-sm space-y-2.5">
         <div>
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Tahapan Pemecahan (Rinci &amp; Bertahap)</h3>
-          <div class="space-y-1.5">
-            <button class="b2-stage-btn w-full text-left p-2.5 rounded-xl border border-violet-300 bg-violet-50 text-violet-900 text-xs sm:text-sm font-semibold transition" data-stage="0">
+          <h2 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Kontrol Tahapan Pemecahan</h2>
+          <div class="space-y-1">
+            <button class="b2-stage-btn w-full text-left px-2.5 py-1.5 rounded-lg border border-violet-400 bg-violet-50 text-violet-900 text-[11px] leading-snug font-bold transition" data-stage="0">
               0. Masalahnya: Solusi Nyata Ada, Rumus Buntu
             </button>
-            <button class="b2-stage-btn w-full text-left p-2.5 rounded-xl border border-[#E2DBD0] bg-[#F3EFE6] text-slate-700 text-xs sm:text-sm font-semibold transition" data-stage="1">
+            <button class="b2-stage-btn w-full text-left px-2.5 py-1.5 rounded-lg border border-[#E2DBD0] bg-[#F3EFE6] text-slate-700 text-[11px] leading-snug font-semibold transition" data-stage="1">
               1. Langkah Cardano: Pecah x = u + v
             </button>
-            <button class="b2-stage-btn w-full text-left p-2.5 rounded-xl border border-[#E2DBD0] bg-[#F3EFE6] text-slate-700 text-xs sm:text-sm font-semibold transition" data-stage="2">
+            <button class="b2-stage-btn w-full text-left px-2.5 py-1.5 rounded-lg border border-[#E2DBD0] bg-[#F3EFE6] text-slate-700 text-[11px] leading-snug font-semibold transition" data-stage="2">
               2. Paradoks: Munculnya &radic;-121
             </button>
-            <button class="b2-stage-btn w-full text-left p-2.5 rounded-xl border border-[#E2DBD0] bg-[#F3EFE6] text-slate-700 text-xs sm:text-sm font-semibold transition" data-stage="3">
+            <button class="b2-stage-btn w-full text-left px-2.5 py-1.5 rounded-lg border border-[#E2DBD0] bg-[#F3EFE6] text-slate-700 text-[11px] leading-snug font-semibold transition" data-stage="3">
               3. Ide Bombelli: Terima i = &radic;-1
             </button>
-            <button class="b2-stage-btn w-full text-left p-2.5 rounded-xl border border-[#E2DBD0] bg-[#F3EFE6] text-slate-700 text-xs sm:text-sm font-semibold transition" data-stage="4">
+            <button class="b2-stage-btn w-full text-left px-2.5 py-1.5 rounded-lg border border-[#E2DBD0] bg-[#F3EFE6] text-slate-700 text-[11px] leading-snug font-semibold transition" data-stage="4">
               4. Solusi Akhir: +i dan -i Saling Menghapus
             </button>
           </div>
         </div>
 
         <!-- Eksplorasi 3 Akar Real dari Pasangan Konjugat -->
-        <div class="pt-3 border-t border-[#E2DBD0] space-y-2">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Pilih Pasangan Akar Kubik Konjugat</h3>
-          <p class="text-xs text-slate-600">
-            Setiap bilangan kompleks memiliki 3 akar pangkat tiga. Ketiga pasangan konjugatnya menghasilkan <strong>ketiga akar real</strong> dari <span class="font-mono-math">x&sup3; = 15x + 4</span>:
-          </p>
-          <div class="grid grid-cols-1 gap-1.5">
-            <button class="b2-root-pair p-2 rounded-xl border border-violet-400 bg-violet-600 text-white text-xs font-mono-math font-bold text-left flex justify-between items-center" data-pair="0">
+        <div class="pt-2 border-t border-[#E2DBD0] space-y-1.5">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Pilih Pasangan Akar Konjugat</h3>
+          <div class="grid grid-cols-1 gap-1">
+            <button class="b2-root-pair px-2 py-1.5 rounded-lg border border-violet-400 bg-violet-600 text-white text-[11px] font-mono-math font-bold text-left flex justify-between items-center" data-pair="0">
               <span>(2 + i) + (2 - i)</span>
               <span>&rarr; x&#8321; = 4.000</span>
             </button>
-            <button class="b2-root-pair p-2 rounded-xl border border-[#E2DBD0] bg-[#F3EFE6] text-slate-800 text-xs font-mono-math font-semibold text-left flex justify-between items-center" data-pair="1">
-              <span>(-1+&frac12;&radic;3) + i(&frac12;+&radic;3) + konjugat</span>
+            <button class="b2-root-pair px-2 py-1.5 rounded-lg border border-[#E2DBD0] bg-[#F3EFE6] text-slate-800 text-[11px] font-mono-math font-semibold text-left flex justify-between items-center" data-pair="1">
+              <span>Pasangan Konjugat 2</span>
               <span>&rarr; x&#8322; = -0.268</span>
             </button>
-            <button class="b2-root-pair p-2 rounded-xl border border-[#E2DBD0] bg-[#F3EFE6] text-slate-800 text-xs font-mono-math font-semibold text-left flex justify-between items-center" data-pair="2">
-              <span>(-1-&frac12;&radic;3) + i(&frac12;-&radic;3) + konjugat</span>
+            <button class="b2-root-pair px-2 py-1.5 rounded-lg border border-[#E2DBD0] bg-[#F3EFE6] text-slate-800 text-[11px] font-mono-math font-semibold text-left flex justify-between items-center" data-pair="2">
+              <span>Pasangan Konjugat 3</span>
               <span>&rarr; x&#8323; = -3.732</span>
             </button>
           </div>
         </div>
 
-        <!-- Rincian Aljabar -->
-        <div class="p-3.5 rounded-xl bg-slate-900 text-slate-100 space-y-1.5 text-xs">
-          <div class="text-slate-400 font-semibold">Bukti Pangkat Tiga Bombelli:</div>
-          <div class="font-mono-math text-amber-300">(2 + i)&sup3; = 8 + 12i + 6i&sup2; + i&sup3;</div>
-          <div class="font-mono-math text-slate-300">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= (8 - 6) + (12 - 1)i = <span class="text-emerald-400 font-bold">2 + 11i</span></div>
-          <div class="font-mono-math text-slate-300">(2 - i)&sup3; = <span class="text-emerald-400 font-bold">2 - 11i</span></div>
-          <div class="pt-1.5 border-t border-slate-700 font-mono-math text-violet-300 font-bold">
-            Total = (2 + i) + (2 - i) = 4
+        <!-- Nilai Parameter & Bukti Aljabar -->
+        <div class="pt-2 border-t border-[#E2DBD0]">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Parameter &amp; Bukti Aljabar</h3>
+          <div class="p-2.5 rounded-lg bg-slate-900 text-slate-100 space-y-1 text-[11px]">
+            <div class="flex justify-between text-slate-400">
+              <span>Syarat Cardano:</span>
+              <span class="font-mono-math text-blue-300">u&sup3;+v&sup3;=4, uv=5</span>
+            </div>
+            <div class="pt-1 border-t border-slate-700 font-mono-math text-amber-300">(2 + i)&sup3; = 8 + 12i + 6i&sup2; + i&sup3;</div>
+            <div class="font-mono-math text-slate-300">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= (8 - 6) + (12 - 1)i = <span class="text-emerald-400 font-bold">2 + 11i</span></div>
+            <div class="font-mono-math text-slate-300">(2 - i)&sup3; = <span class="text-emerald-400 font-bold">2 - 11i</span></div>
+            <div class="pt-1 border-t border-slate-700 font-mono-math text-violet-300 font-bold">
+              Total = (2 + i) + (2 - i) = 4
+            </div>
           </div>
+        </div>
+      </div>
+
+      <!-- 2. BLOK TENGAH: SIMULASI ANIMASI -->
+      <div class="lg:col-span-6 bg-white rounded-xl border border-[#E2DBD0] p-3 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
+          <h2 class="text-xs sm:text-sm font-bold text-slate-800">
+            Kasus <span class="font-mono-math text-violet-700">x&sup3; = 15x + 4</span>: Kurva Real vs Vektor Konjugat
+          </h2>
+          <div class="flex items-center gap-2.5 text-[11px] font-semibold">
+            <span class="flex items-center gap-1 text-blue-700"><span class="w-2 h-2 rounded-full bg-blue-700 inline-block"></span>Real</span>
+            <span class="flex items-center gap-1 text-red-600"><span class="w-2 h-2 rounded-full bg-red-600 inline-block"></span>Imajiner (&plusmn;i)</span>
+          </div>
+        </div>
+
+        <div class="relative w-full h-[350px] sm:h-[425px]">
+          <canvas id="canvasBab2" class="sim-canvas"></canvas>
+        </div>
+      </div>
+
+      <!-- 3. BLOK KANAN: PENJELASAN PENTING & KETERANGAN LENGKAP (SCROLLABLE) -->
+      <div class="lg:col-span-3 bg-white rounded-xl border border-[#E2DBD0] p-3 shadow-sm lg:max-h-[490px] overflow-y-auto custom-scroll space-y-2.5">
+        <div class="flex items-center justify-between gap-1 border-b border-[#E2DBD0] pb-1.5">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Penjelasan &amp; Analisis Kubik</h3>
+          <span class="text-[10px] font-medium text-violet-700 bg-violet-50 px-1.5 py-0.5 rounded">Gulir &darr;</span>
+        </div>
+
+        <div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200 space-y-1">
+          <div class="font-bold text-amber-950 text-xs flex items-start gap-1.5">
+            <span>&#9888;&#65039;</span>
+            <span>Ada Masalah Apa dengan Persamaan Kubik x&sup3; = 15x + 4?</span>
+          </div>
+          <p class="text-[11px] text-slate-700 leading-relaxed">
+            Dengan substitusi sederhana, <strong>x = 4</strong> jelas merupakan solusi nyata yang benar (<span class="font-mono-math">4&sup3; = 64</span> dan <span class="font-mono-math">15(4) + 4 = 64</span>). Namun, ketika persamaan ini dimasukkan ke rumus kubik Cardano, justru muncul <strong>&radic;-121</strong> yang dianggap sebagai &ldquo;luas persegi negatif&rdquo; yang mustahil! Fenomena ini disebut <em>casus irreducibilis</em>.
+          </p>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-bold text-slate-700 mb-1">Penjelasan Tahap Aktif</div>
+          <div id="b2NarrativeBox" class="p-2.5 rounded-lg bg-[#F3EFE6] border border-[#E2DBD0] text-xs text-slate-700 leading-relaxed">
+            Memuat penjelasan langkah Bombelli...
+          </div>
+        </div>
+
+        <div class="p-2.5 rounded-lg bg-white border border-[#E2DBD0] space-y-1">
+          <h4 class="text-xs font-bold text-slate-900">Mengapa Ketiga Pasangan Konjugat Menghasilkan Akar Real?</h4>
+          <p class="text-[11px] text-slate-600 leading-relaxed">
+            Setiap bilangan kompleks tak-nol memiliki tepat tiga akar pangkat tiga yang tersebar merata setiap <span class="font-mono-math">120&deg;</span> pada bidang kompleks. Karena <span class="font-mono-math">u&sup3; = 2 + 11i</span> dan <span class="font-mono-math">v&sup3; = 2 - 11i</span> saling konjugat, akar-akarnya berpasangan (<span class="font-mono-math">a + bi</span> dan <span class="font-mono-math">a - bi</span>) sehingga komponen <span class="font-mono-math">+bi</span> dan <span class="font-mono-math">-bi</span> saling meniadakan tepat ke nol.
+          </p>
+        </div>
+
+        <div class="p-2.5 rounded-lg bg-violet-50/80 border border-violet-200 text-xs space-y-1">
+          <div class="font-bold text-violet-950">Inti Paradoks Cardano</div>
+          <p class="text-slate-700 leading-relaxed text-[11px]">
+            Walaupun seluruh solusi akhirnya berupa bilangan real (<span class="font-mono-math">4, -0.27, -3.73</span>), jalur aljabar Cardano wajib melewati bilangan kompleks <span class="font-mono-math">2 &plusmn; 11i</span> sebagai jembatan perantara.
+          </p>
         </div>
       </div>
     </section>
@@ -353,64 +431,35 @@
     <!-- ===================================================================== -->
     <!-- BAB 3: ROTASI PERKALIAN i & RUMUS EULER e^(ix) = cos(x) + i sin(x)    -->
     <!-- ===================================================================== -->
-    <section id="panel-bab3" class="tab-panel hidden grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-      <div class="lg:col-span-8 bg-white rounded-2xl border border-[#E2DBD0] p-4 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div class="flex flex-wrap gap-1.5">
-            <button id="b3SubRot" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-violet-600 text-white shadow-sm transition">
-              A. Rotasi Perkalian i (&times;90&deg;)
-            </button>
-            <button id="b3SubEuler2D" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#F3EFE6] text-slate-700 hover:bg-slate-200 transition">
-              B. Rumus Euler 2D (sin &amp; cos)
-            </button>
-            <button id="b3SubEuler3D" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#F3EFE6] text-slate-700 hover:bg-slate-200 transition">
-              C. Spiral Heliks 3D
-            </button>
-          </div>
-          <div class="flex items-center gap-2.5 text-xs font-semibold">
-            <span class="text-blue-700">&bull; Real / cos(x)</span>
-            <span class="text-red-600">&bull; Imajiner / sin(x)</span>
-            <span class="text-violet-700">&bull; Kompleks e<sup>ix</sup></span>
-          </div>
-        </div>
-
-        <div class="relative w-full h-[390px] sm:h-[470px]">
-          <canvas id="canvasBab3" class="sim-canvas"></canvas>
-        </div>
-
-        <div id="b3NarrativeBox" class="mt-3 p-3.5 rounded-xl bg-[#F3EFE6] border border-[#E2DBD0] text-sm text-slate-700">
-          Mengalikan suatu bilangan dengan <strong>i</strong> setara dengan memutar vektornya sebesar <strong>90&deg;</strong> berlawanan arah jarum jam pada bidang kompleks.
-        </div>
-      </div>
-
-      <!-- Panel Kontrol Bab 3 -->
-      <div class="lg:col-span-4 bg-white rounded-2xl border border-[#E2DBD0] p-4 shadow-sm space-y-4">
+    <section id="panel-bab3" class="tab-panel hidden grid-cols-1 lg:grid-cols-12 gap-2.5 items-start">
+      <!-- 1. BLOK KIRI: KONTROL PANEL & NILAI PARAMETER -->
+      <div class="lg:col-span-3 bg-white rounded-xl border border-[#E2DBD0] p-3 shadow-sm space-y-2.5">
         <!-- Kontrol Khusus Mode A (Rotasi i) -->
-        <div id="b3ControlsRot" class="space-y-3">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Operasi Perkalian dengan i</h3>
-          <div class="grid grid-cols-2 gap-2">
-            <button id="b3BtnMulI" class="py-2.5 px-3 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">
+        <div id="b3ControlsRot" class="space-y-2">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Kontrol Rotasi Perkalian i</h3>
+          <div class="grid grid-cols-2 gap-1">
+            <button id="b3BtnMulI" class="py-1.5 px-2 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs shadow-sm transition">
               Kalikan &times; i (+90&deg;)
             </button>
-            <button id="b3BtnDivI" class="py-2.5 px-3 rounded-xl bg-[#F3EFE6] hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm transition">
+            <button id="b3BtnDivI" class="py-1.5 px-2 rounded-lg bg-[#F3EFE6] hover:bg-slate-200 text-slate-800 font-bold text-xs transition">
               Bagi &divide; i (-90&deg;)
             </button>
-            <button id="b3BtnAutoRot" class="py-2 px-3 rounded-xl bg-[#F3EFE6] hover:bg-slate-200 text-slate-800 font-semibold text-xs transition">
+            <button id="b3BtnAutoRot" class="py-1.5 px-2 rounded-lg bg-[#F3EFE6] hover:bg-slate-200 text-slate-800 font-semibold text-xs transition">
               Putar Otomatis
             </button>
-            <button id="b3BtnResetRot" class="py-2 px-3 rounded-xl bg-[#F3EFE6] hover:bg-slate-200 text-slate-800 font-semibold text-xs transition">
+            <button id="b3BtnResetRot" class="py-1.5 px-2 rounded-lg bg-[#F3EFE6] hover:bg-slate-200 text-slate-800 font-semibold text-xs transition">
               Reset (n = 0)
             </button>
           </div>
 
-          <div class="grid grid-cols-4 gap-1.5">
-            <div class="b3-cycle py-1.5 rounded-lg text-center text-xs font-mono-math font-bold bg-violet-600 text-white" data-mod="0">i&#8304; = 1</div>
-            <div class="b3-cycle py-1.5 rounded-lg text-center text-xs font-mono-math font-bold bg-[#F3EFE6] text-slate-600" data-mod="1">i&sup1; = i</div>
-            <div class="b3-cycle py-1.5 rounded-lg text-center text-xs font-mono-math font-bold bg-[#F3EFE6] text-slate-600" data-mod="2">i&sup2; = -1</div>
-            <div class="b3-cycle py-1.5 rounded-lg text-center text-xs font-mono-math font-bold bg-[#F3EFE6] text-slate-600" data-mod="3">i&sup3; = -i</div>
+          <div class="grid grid-cols-4 gap-1">
+            <div class="b3-cycle py-1 rounded-md text-center text-[11px] font-mono-math font-bold bg-violet-600 text-white" data-mod="0">i&#8304;=1</div>
+            <div class="b3-cycle py-1 rounded-md text-center text-[11px] font-mono-math font-bold bg-[#F3EFE6] text-slate-600" data-mod="1">i&sup1;=i</div>
+            <div class="b3-cycle py-1 rounded-md text-center text-[11px] font-mono-math font-bold bg-[#F3EFE6] text-slate-600" data-mod="2">i&sup2;=-1</div>
+            <div class="b3-cycle py-1 rounded-md text-center text-[11px] font-mono-math font-bold bg-[#F3EFE6] text-slate-600" data-mod="3">i&sup3;=-i</div>
           </div>
 
-          <div class="pt-2 border-t border-[#E2DBD0] space-y-2">
+          <div class="pt-1.5 border-t border-[#E2DBD0] space-y-1.5">
             <div class="flex justify-between text-xs font-semibold">
               <span class="text-blue-700">Real Awal (a)</span>
               <span id="b3ValRe" class="font-mono-math">1.0</span>
@@ -422,64 +471,129 @@
               <span id="b3ValIm" class="font-mono-math">0.0</span>
             </div>
             <input type="range" id="b3SliderIm" min="-2.2" max="2.2" step="0.1" value="0.0" />
-            <p class="text-[11px] text-slate-500">Tips: Anda juga bisa menyeret titik vektor langsung di atas kanvas.</p>
+            <p class="text-[11px] text-slate-500">Tips: Seret titik vektor langsung di kanvas.</p>
           </div>
         </div>
 
         <!-- Kontrol Khusus Mode B & C (Euler 2D & 3D) -->
-        <div id="b3ControlsEuler" class="hidden space-y-3">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Fase Sudut x pada e<sup>ix</sup></h3>
+        <div id="b3ControlsEuler" class="hidden space-y-2">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Kontrol Fase Sudut x</h3>
           <div>
-            <div class="flex justify-between text-xs font-semibold mb-1">
+            <div class="flex justify-between text-xs font-semibold mb-0.5">
               <span>Sudut x</span>
               <span id="b3ValAngle" class="font-mono-math text-violet-700">0.79 rad (45&deg;)</span>
             </div>
             <input type="range" id="b3SliderAngle" min="0" max="12.56637" step="0.01" value="0.7854" />
           </div>
 
-          <div class="grid grid-cols-2 gap-2">
-            <button id="b3BtnPlayEuler" class="py-2 px-3 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs shadow-sm transition">
+          <div class="grid grid-cols-2 gap-1">
+            <button id="b3BtnPlayEuler" class="py-1.5 px-2 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs shadow-sm transition">
               Putar Gelombang
             </button>
-            <button id="b3BtnResetEuler" class="py-2 px-3 rounded-xl bg-[#F3EFE6] hover:bg-slate-200 text-slate-800 font-semibold text-xs transition">
+            <button id="b3BtnResetEuler" class="py-1.5 px-2 rounded-lg bg-[#F3EFE6] hover:bg-slate-200 text-slate-800 font-semibold text-xs transition">
               Reset (x = 0)
             </button>
           </div>
 
-          <div class="grid grid-cols-4 gap-1.5 pt-1">
-            <button class="b3-preset-ang py-1.5 rounded-lg bg-[#F3EFE6] hover:bg-slate-200 text-xs font-mono-math font-bold" data-x="0">0</button>
-            <button class="b3-preset-ang py-1.5 rounded-lg bg-[#F3EFE6] hover:bg-slate-200 text-xs font-mono-math font-bold" data-x="1.5708">&pi;/2</button>
-            <button class="b3-preset-ang py-1.5 rounded-lg bg-[#F3EFE6] hover:bg-slate-200 text-xs font-mono-math font-bold" data-x="3.1416">&pi;</button>
-            <button class="b3-preset-ang py-1.5 rounded-lg bg-[#F3EFE6] hover:bg-slate-200 text-xs font-mono-math font-bold" data-x="4.7124">3&pi;/2</button>
+          <div class="grid grid-cols-4 gap-1">
+            <button class="b3-preset-ang py-1 rounded-md bg-[#F3EFE6] hover:bg-slate-200 text-xs font-mono-math font-bold" data-x="0">0</button>
+            <button class="b3-preset-ang py-1 rounded-md bg-[#F3EFE6] hover:bg-slate-200 text-xs font-mono-math font-bold" data-x="1.5708">&pi;/2</button>
+            <button class="b3-preset-ang py-1 rounded-md bg-[#F3EFE6] hover:bg-slate-200 text-xs font-mono-math font-bold" data-x="3.1416">&pi;</button>
+            <button class="b3-preset-ang py-1 rounded-md bg-[#F3EFE6] hover:bg-slate-200 text-xs font-mono-math font-bold" data-x="4.7124">3&pi;/2</button>
           </div>
 
           <!-- Kamera 3D (hanya tampil saat mode C) -->
-          <div id="b3Camera3DBox" class="hidden pt-2 border-t border-[#E2DBD0] space-y-2">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Sudut Pandang Heliks 3D</h4>
-            <div class="grid grid-cols-2 gap-1.5">
-              <button class="b3-cam-btn py-1.5 px-2 rounded-lg bg-violet-50 border border-violet-200 text-violet-800 text-xs font-semibold" data-yaw="0.62" data-pitch="0.35">Perspektif Spiral</button>
-              <button class="b3-cam-btn py-1.5 px-2 rounded-lg bg-[#F3EFE6] text-slate-700 text-xs font-semibold" data-yaw="0" data-pitch="0">Lingkaran (Depan)</button>
-              <button class="b3-cam-btn py-1.5 px-2 rounded-lg bg-[#F3EFE6] text-slate-700 text-xs font-semibold" data-yaw="1.5708" data-pitch="0">Samping: sin(x)</button>
-              <button class="b3-cam-btn py-1.5 px-2 rounded-lg bg-[#F3EFE6] text-slate-700 text-xs font-semibold" data-yaw="0" data-pitch="1.5708">Atas: cos(x)</button>
+          <div id="b3Camera3DBox" class="hidden pt-1.5 border-t border-[#E2DBD0] space-y-1.5">
+            <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Sudut Pandang Heliks 3D</h4>
+            <div class="grid grid-cols-2 gap-1">
+              <button class="b3-cam-btn py-1 px-1.5 rounded-md bg-violet-50 border border-violet-200 text-violet-800 text-[11px] font-semibold" data-yaw="0.62" data-pitch="0.35">Perspektif Spiral</button>
+              <button class="b3-cam-btn py-1 px-1.5 rounded-md bg-[#F3EFE6] text-slate-700 text-[11px] font-semibold" data-yaw="0" data-pitch="0">Lingkaran (Depan)</button>
+              <button class="b3-cam-btn py-1 px-1.5 rounded-md bg-[#F3EFE6] text-slate-700 text-[11px] font-semibold" data-yaw="1.5708" data-pitch="0">Samping: sin(x)</button>
+              <button class="b3-cam-btn py-1 px-1.5 rounded-md bg-[#F3EFE6] text-slate-700 text-[11px] font-semibold" data-yaw="0" data-pitch="1.5708">Atas: cos(x)</button>
             </div>
-            <p class="text-[11px] text-slate-500">Seret kanvas 3D untuk memutar spiral secara bebas.</p>
+            <p class="text-[11px] text-slate-500">Seret kanvas 3D untuk memutar spiral.</p>
           </div>
         </div>
 
-        <!-- Readout Nilai -->
-        <div class="p-3.5 rounded-xl bg-slate-900 text-slate-100 space-y-1.5 text-xs sm:text-sm">
-          <div class="flex justify-between">
-            <span class="text-slate-400">Ekspresi:</span>
-            <span id="b3ReadoutExpr" class="font-mono-math font-bold text-violet-300">z&#8320; &middot; i&#8304;</span>
+        <!-- Nilai Parameter Kompleks -->
+        <div class="pt-2 border-t border-[#E2DBD0]">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Nilai Parameter Kompleks</h3>
+          <div class="p-2.5 rounded-lg bg-slate-900 text-slate-100 space-y-1 text-[11px]">
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-400">Ekspresi:</span>
+              <span id="b3ReadoutExpr" class="font-mono-math font-bold text-violet-300 text-right">z&#8320; &middot; i&#8304;</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-400">Komponen Real:</span>
+              <span id="b3ReadoutRe" class="font-mono-math font-bold text-blue-300 text-right">1.000</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-400">Komponen Imajiner:</span>
+              <span id="b3ReadoutIm" class="font-mono-math font-bold text-red-300 text-right">0.000i</span>
+            </div>
           </div>
-          <div class="flex justify-between">
-            <span class="text-slate-400">Komponen Real:</span>
-            <span id="b3ReadoutRe" class="font-mono-math font-bold text-blue-300">1.000</span>
+        </div>
+      </div>
+
+      <!-- 2. BLOK TENGAH: SIMULASI ANIMASI -->
+      <div class="lg:col-span-6 bg-white rounded-xl border border-[#E2DBD0] p-3 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
+          <div class="flex flex-wrap gap-1">
+            <button id="b3SubRot" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-violet-600 text-white shadow-sm transition">
+              A. Rotasi i (&times;90&deg;)
+            </button>
+            <button id="b3SubEuler2D" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#F3EFE6] text-slate-700 hover:bg-slate-200 transition">
+              B. Euler 2D (sin &amp; cos)
+            </button>
+            <button id="b3SubEuler3D" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#F3EFE6] text-slate-700 hover:bg-slate-200 transition">
+              C. Heliks 3D
+            </button>
           </div>
-          <div class="flex justify-between">
-            <span class="text-slate-400">Komponen Imajiner:</span>
-            <span id="b3ReadoutIm" class="font-mono-math font-bold text-red-300">0.000i</span>
+          <div class="flex items-center gap-2 text-[11px] font-semibold">
+            <span class="text-blue-700">&bull; Real/cos</span>
+            <span class="text-red-600">&bull; Im/sin</span>
+            <span class="text-violet-700">&bull; e<sup>ix</sup></span>
           </div>
+        </div>
+
+        <div class="relative w-full h-[350px] sm:h-[425px]">
+          <canvas id="canvasBab3" class="sim-canvas"></canvas>
+        </div>
+      </div>
+
+      <!-- 3. BLOK KANAN: PENJELASAN PENTING & KETERANGAN LENGKAP (SCROLLABLE) -->
+      <div class="lg:col-span-3 bg-white rounded-xl border border-[#E2DBD0] p-3 shadow-sm lg:max-h-[490px] overflow-y-auto custom-scroll space-y-2.5">
+        <div class="flex items-center justify-between gap-1 border-b border-[#E2DBD0] pb-1.5">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Penjelasan &amp; Konsep Euler</h3>
+          <span class="text-[10px] font-medium text-violet-700 bg-violet-50 px-1.5 py-0.5 rounded">Gulir &darr;</span>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-bold text-slate-700 mb-1">Mode Aktif</div>
+          <div id="b3NarrativeBox" class="p-2.5 rounded-lg bg-[#F3EFE6] border border-[#E2DBD0] text-xs text-slate-700 leading-relaxed">
+            Mengalikan suatu bilangan dengan <strong>i</strong> setara dengan memutar vektornya sebesar <strong>90&deg;</strong> berlawanan arah jarum jam pada bidang kompleks.
+          </div>
+        </div>
+
+        <div class="p-2.5 rounded-lg bg-violet-50/80 border border-violet-200 text-xs space-y-1">
+          <div class="font-bold text-violet-950">Jembatan Rotasi ke Gelombang</div>
+          <p class="text-slate-700 leading-relaxed text-[11px]">
+            Empat kali rotasi <span class="font-mono-math">90&deg;</span> (<span class="font-mono-math">i&sup4; = 1</span>) mengembalikan vektor ke posisi semula. Ketika sudutnya dibuat kontinu melalui <span class="font-mono-math">e<sup>ix</sup></span>, rotasi lingkaran ini langsung melahirkan osilasi gelombang <span class="font-mono-math">cos(x)</span> dan <span class="font-mono-math">sin(x)</span>.
+          </p>
+        </div>
+
+        <div class="p-2.5 rounded-lg bg-white border border-[#E2DBD0] space-y-1">
+          <h4 class="text-xs font-bold text-slate-900">Mengapa Perkalian dengan i Memutar Vektor 90&deg;?</h4>
+          <p class="text-[11px] text-slate-600 leading-relaxed">
+            Pada bidang kompleks, sumbu bilangan imajiner tegak lurus (<span class="font-mono-math">90&deg;</span>) terhadap sumbu bilangan real. Jika bilangan awal <span class="font-mono-math">z = a + bi</span> dikalikan dengan <span class="font-mono-math">i</span>, hasilnya adalah <span class="font-mono-math">i(a + bi) = -b + ai</span>. Secara geometris, koordinat <span class="font-mono-math">(a, b)</span> berpindah menjadi <span class="font-mono-math">(-b, a)</span>, yakni rotasi <span class="font-mono-math">90&deg;</span> berlawanan arah jarum jam tanpa mengubah panjang vektor.
+          </p>
+        </div>
+
+        <div class="p-2.5 rounded-lg bg-[#F3EFE6] border border-[#E2DBD0] space-y-1">
+          <h4 class="text-xs font-bold text-slate-800">Identitas Euler &amp; Gelombang Trigonometri</h4>
+          <p class="text-[11px] text-slate-700 leading-relaxed">
+            Fungsi eksponensial kompleks <span class="font-mono-math">e<sup>ix</sup> = cos(x) + i sin(x)</span> menggabungkan dua osilasi tegak lurus menjadi gerak melingkar beraturan. Ketika sumbu fase <span class="font-mono-math">x</span> direntangkan dalam ruang 3 dimensi, lintasan melingkar itu menjadi spiral heliks yang memproyeksikan gelombang <span class="font-mono-math">cos(x)</span> dan <span class="font-mono-math">sin(x)</span> sekaligus&mdash;dan pada <span class="font-mono-math">x = &pi;</span> menghasilkan <span class="font-mono-math">e<sup>i&pi;</sup> + 1 = 0</span>.
+          </p>
         </div>
       </div>
     </section>
@@ -487,124 +601,138 @@
     <!-- ===================================================================== -->
     <!-- BAB 4: PERSAMAAN SCHRODINGER & SIFAT TURUNAN EKSPONENSIAL KOMPLEKS    -->
     <!-- ===================================================================== -->
-    <section id="panel-bab4" class="tab-panel hidden grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-      <div class="lg:col-span-8 bg-white rounded-2xl border border-[#E2DBD0] p-4 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div class="flex flex-wrap gap-1.5">
-            <button class="b4-model-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-violet-600 text-white shadow-sm transition" data-model="schrodinger">
-              1. Schrödinger (Dengan i)
-            </button>
-            <button class="b4-model-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#F3EFE6] text-slate-700 hover:bg-slate-200 transition" data-model="heat">
-              2. Tanpa i (Difusi Panas)
-            </button>
-            <button class="b4-model-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#F3EFE6] text-slate-700 hover:bg-slate-200 transition" data-model="realwave">
-              3. Gelombang Real (cos saja)
-            </button>
-          </div>
-        </div>
-
-        <div class="relative w-full h-[390px] sm:h-[470px]">
-          <canvas id="canvasBab4" class="sim-canvas"></canvas>
-        </div>
-
-        <div id="b4NarrativeBox" class="mt-3 p-3.5 rounded-xl bg-[#F3EFE6] border border-[#E2DBD0] text-sm text-slate-700">
-          Memuat penjelasan Persamaan Schrödinger...
-        </div>
-
-        <!-- Penjelasan Singkat: Alasan Perlu i & Akibatnya + Kutipan Interaktif Dyson -->
-        <div class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-[#E2DBD0] text-xs space-y-2">
-            <div class="font-bold text-slate-900 text-sm">Mengapa Perlu Bilangan Imajiner i &amp; Apa Akibatnya?</div>
-            <p class="text-slate-600 leading-relaxed">
-              Persamaan Schrödinger menyamakan turunan pertama waktu (<span class="font-mono-math">&part;&Psi;/&part;t</span>) dengan turunan kedua ruang (<span class="font-mono-math">&part;&sup2;&Psi;/&part;x&sup2;</span>). Faktor <strong>i</strong> memberikan rotasi fase 90&deg; pada bidang kompleks agar keduanya selaras sebagai gelombang.
-            </p>
-            <div class="space-y-1.5 pt-0.5">
-              <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-950">
-                <strong>Akibat JIKA ADA i:</strong> Terbentuk persamaan gelombang kuantum sejati; paket gelombang merambat dan total probabilitas partikel <strong>selalu kekal (1.000)</strong>.
-              </div>
-              <div class="p-2 rounded-lg bg-rose-50 border border-rose-200 text-rose-950">
-                <strong>Akibat JIKA TIDAK ADA i:</strong> Persamaan berubah menjadi persamaan konduksi panas; amplitudo meluruh rata dan probabilitas keberadaan partikel <strong>menghilang menuju nol</strong>.
-              </div>
-            </div>
-          </div>
-
-          <div id="dysonQuoteCard" tabindex="0" role="button" aria-label="Kutipan Freeman Dyson, sorot atau ketuk untuk terjemahan Bahasa Indonesia" class="dyson-quote-card cursor-pointer p-3.5 rounded-xl bg-violet-50/80 border border-violet-200 text-xs flex flex-col justify-between transition hover:border-violet-400 hover:shadow-sm">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <span class="font-bold text-violet-900">Kutipan Freeman Dyson</span>
-                <span class="px-2 py-0.5 rounded-full bg-violet-200/80 text-violet-900 text-[10px] font-semibold">
-                  Sorot / ketuk untuk terjemahan ID
-                </span>
-              </div>
-              <blockquote class="italic text-slate-800 leading-relaxed">
-                &ldquo;Schr&ouml;dinger put the square root of minus one into the equation, and suddenly it made sense. Suddenly it became a wave equation instead of a heat conduction equation... And that square root of minus one means that nature works with complex numbers and not with real numbers.&rdquo;
-              </blockquote>
-            </div>
-            <div class="dyson-translation border-t border-violet-200 pt-2 text-slate-700 leading-relaxed">
-              <span class="font-bold text-violet-800 block mb-0.5">Terjemahan Bahasa Indonesia:</span>
-              &ldquo;Schr&ouml;dinger memasukkan akar kuadrat dari minus satu ke dalam persamaan tersebut, dan seketika semuanya menjadi masuk akal. Persamaan itu tiba-tiba berubah menjadi persamaan gelombang, alih-alih persamaan konduksi panas... Dan akar kuadrat dari minus satu itu berarti bahwa alam bekerja menggunakan bilangan kompleks, bukan bilangan real.&rdquo;
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Panel Kontrol Bab 4 -->
-      <div class="lg:col-span-4 bg-white rounded-2xl border border-[#E2DBD0] p-4 shadow-sm space-y-4">
+    <section id="panel-bab4" class="tab-panel hidden grid-cols-1 lg:grid-cols-12 gap-2.5 items-start">
+      <!-- 1. BLOK KIRI: KONTROL PANEL & NILAI PARAMETER -->
+      <div class="lg:col-span-3 bg-white rounded-xl border border-[#E2DBD0] p-3 shadow-sm space-y-2.5">
         <div>
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Kontrol Evolusi Waktu (t)</h3>
-          <div class="grid grid-cols-2 gap-2">
-            <button id="b4PlayPause" class="py-2 px-3 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Kontrol Evolusi Waktu (t)</h3>
+          <div class="grid grid-cols-2 gap-1">
+            <button id="b4PlayPause" class="py-1.5 px-2 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs shadow-sm transition">
               Jeda Waktu
             </button>
-            <button id="b4ResetTime" class="py-2 px-3 rounded-xl bg-[#F3EFE6] hover:bg-slate-200 text-slate-800 font-semibold text-xs sm:text-sm transition">
+            <button id="b4ResetTime" class="py-1.5 px-2 rounded-lg bg-[#F3EFE6] hover:bg-slate-200 text-slate-800 font-semibold text-xs transition">
               Reset (t = 0)
             </button>
           </div>
         </div>
 
-        <div class="space-y-3 pt-2 border-t border-[#E2DBD0]">
+        <div class="space-y-2 pt-2 border-t border-[#E2DBD0]">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Parameter Paket Gelombang</h3>
           <div>
-            <div class="flex justify-between text-xs font-semibold mb-1">
-              <span>Bilangan Gelombang k (Momentum p = &#8463;k)</span>
+            <div class="flex justify-between text-xs font-semibold mb-0.5">
+              <span>Bilangan Gelombang k</span>
               <span id="b4ValK" class="font-mono-math text-violet-700">3.0</span>
             </div>
             <input type="range" id="b4SliderK" min="1.5" max="6.0" step="0.5" value="3.0" />
           </div>
 
-          <div class="flex items-center justify-between pt-1">
-            <span class="text-xs font-semibold text-slate-700">Tampilkan Amplop Probabilitas |&Psi;|&sup2;</span>
-            <input type="checkbox" id="b4ToggleProb" checked class="w-4 h-4 accent-violet-600 cursor-pointer" />
+          <div class="flex items-start gap-2">
+            <input type="checkbox" id="b4ToggleProb" checked class="mt-0.5 w-3.5 h-3.5 accent-violet-600 cursor-pointer shrink-0" />
+            <label for="b4ToggleProb" class="text-[11px] font-semibold text-slate-700 cursor-pointer leading-snug">
+              Tampilkan Amplop Probabilitas |&Psi;|&sup2;
+            </label>
           </div>
         </div>
 
-        <!-- Visualisasi Sifat Turunan Eksponensial Kompleks -->
-        <div class="p-3.5 rounded-xl bg-violet-50 border border-violet-200 space-y-2 text-xs">
-          <div class="font-bold text-violet-900">Mengapa Turunan e<sup>i(kx - &omega;t)</sup> Sangat Mudah?</div>
-          <p class="text-slate-700 leading-relaxed">
-            Berbeda dengan <span class="font-mono-math">cos</span> yang berubah menjadi <span class="font-mono-math">-sin</span> saat diturunkan, fungsi eksponensial kompleks <strong>mempertahankan bentuknya</strong>:
-          </p>
-          <div class="bg-white p-2.5 rounded-lg border border-violet-200 font-mono-math space-y-1 text-[11px] sm:text-xs">
-            <div class="text-blue-700">&part;&Psi;/&part;x = <span class="font-bold">(ik)</span> &Psi; &nbsp;(rotasi +90&deg;)</div>
-            <div class="text-blue-700">&part;&sup2;&Psi;/&part;x&sup2; = <span class="font-bold">-k&sup2;</span> &Psi; &nbsp;(rotasi +180&deg;)</div>
-            <div class="text-red-600">&part;&Psi;/&part;t = <span class="font-bold">(-i&omega;)</span> &Psi; (rotasi -90&deg;)</div>
-            <div class="pt-1 border-t border-slate-200 text-violet-700 font-bold">
-              i &middot; (&part;&Psi;/&part;t) = i(-i&omega;)&Psi; = +&omega;&Psi;
+        <!-- Nilai Parameter Kuantum -->
+        <div class="pt-2 border-t border-[#E2DBD0]">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Nilai Parameter Kuantum</h3>
+          <div class="p-2.5 rounded-lg bg-slate-900 text-slate-100 space-y-1 text-[11px]">
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-400">Waktu (t):</span>
+              <span id="b4ReadoutT" class="font-mono-math font-bold text-amber-300 text-right">0.00 s</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-400">Total &int;|&Psi;|&sup2;dx:</span>
+              <span id="b4ReadoutProb" class="font-mono-math font-bold text-emerald-400 text-right">1.000 (Kekal)</span>
+            </div>
+            <div class="pt-1 border-t border-slate-700 text-[10px] text-slate-300 leading-relaxed">
+              Persamaan: <span class="font-mono-math text-violet-300">i&#8463; &part;&Psi;/&part;t = -(&#8463;&sup2;/2m)&part;&sup2;&Psi;/&part;x&sup2;</span>
             </div>
           </div>
-          <p class="text-slate-600">
-            Faktor <strong>i</strong> di depan turunan waktu menyeimbangkan pergeseran fase 90&deg; sehingga persamaan gelombang kuantum selaras secara aljabar!
-          </p>
+        </div>
+      </div>
+
+      <!-- 2. BLOK TENGAH: SIMULASI ANIMASI -->
+      <div class="lg:col-span-6 bg-white rounded-xl border border-[#E2DBD0] p-3 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
+          <div class="flex flex-wrap gap-1">
+            <button class="b4-model-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-violet-600 text-white shadow-sm transition" data-model="schrodinger">
+              1. Schrödinger (Dengan i)
+            </button>
+            <button class="b4-model-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-[#F3EFE6] text-slate-700 hover:bg-slate-200 transition" data-model="heat">
+              2. Tanpa i (Difusi Panas)
+            </button>
+            <button class="b4-model-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-[#F3EFE6] text-slate-700 hover:bg-slate-200 transition" data-model="realwave">
+              3. Gelombang Real (cos)
+            </button>
+          </div>
         </div>
 
-        <!-- Readout Total Probabilitas -->
-        <div class="p-3.5 rounded-xl bg-slate-900 text-slate-100 space-y-1.5 text-xs">
-          <div class="flex justify-between">
-            <span class="text-slate-400">Waktu Simulasi (t):</span>
-            <span id="b4ReadoutT" class="font-mono-math font-bold text-amber-300">0.00 s</span>
+        <div class="relative w-full h-[350px] sm:h-[425px]">
+          <canvas id="canvasBab4" class="sim-canvas"></canvas>
+        </div>
+      </div>
+
+      <!-- 3. BLOK KANAN: PENJELASAN PENTING & KETERANGAN LENGKAP (SCROLLABLE) -->
+      <div class="lg:col-span-3 bg-white rounded-xl border border-[#E2DBD0] p-3 shadow-sm lg:max-h-[490px] overflow-y-auto custom-scroll space-y-2.5">
+        <div class="flex items-center justify-between gap-1 border-b border-[#E2DBD0] pb-1.5">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Penjelasan &amp; Fisika Kuantum</h3>
+          <span class="text-[10px] font-medium text-violet-700 bg-violet-50 px-1.5 py-0.5 rounded">Gulir &darr;</span>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-bold text-slate-700 mb-1">Model Aktif</div>
+          <div id="b4NarrativeBox" class="p-2.5 rounded-lg bg-[#F3EFE6] border border-[#E2DBD0] text-xs text-slate-700 leading-relaxed">
+            Memuat penjelasan Persamaan Schrödinger...
           </div>
-          <div class="flex justify-between">
-            <span class="text-slate-400">Total Probabilitas &int;|&Psi;|&sup2;dx:</span>
-            <span id="b4ReadoutProb" class="font-mono-math font-bold text-emerald-400">1.000 (Kekal)</span>
+        </div>
+
+        <!-- Penjelasan Alasan Perlu i & Akibatnya -->
+        <div class="p-2.5 rounded-lg bg-white border border-[#E2DBD0] space-y-1.5">
+          <div class="font-bold text-slate-900 text-xs">Mengapa Gelombang Schrödinger Perlu i &amp; Akibatnya?</div>
+          <p class="text-[11px] text-slate-600 leading-relaxed">
+            Faktor <strong>i</strong> memberi rotasi fase <span class="font-mono-math">90&deg;</span> untuk menyelaraskan turunan waktu pertama (<span class="font-mono-math">&part;&Psi;/&part;t</span>) dengan turunan ruang kedua (<span class="font-mono-math">&part;&sup2;&Psi;/&part;x&sup2;</span>).
+          </p>
+          <div class="space-y-1 text-[11px]">
+            <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-950">
+              <strong>JIKA ADA i:</strong> Terbentuk persamaan gelombang kuantum sejati; paket gelombang merambat dan total probabilitas <strong>selalu kekal (1.000)</strong>.
+            </div>
+            <div class="p-2 rounded-lg bg-rose-50 border border-rose-200 text-rose-950">
+              <strong>JIKA TIDAK ADA i:</strong> Berubah menjadi persamaan konduksi panas; amplitudo meluruh rata dan probabilitas partikel <strong>hilang menuju nol</strong>.
+            </div>
+          </div>
+        </div>
+
+        <!-- Ringkasan Sifat Turunan Eksponensial Kompleks -->
+        <div class="p-2.5 rounded-lg bg-violet-50 border border-violet-200 space-y-1 text-xs">
+          <div class="font-bold text-violet-900 text-[11px]">Keunggulan Turunan e<sup>i(kx - &omega;t)</sup>:</div>
+          <div class="bg-white p-2 rounded-md border border-violet-200 font-mono-math space-y-0.5 text-[11px]">
+            <div class="text-blue-700">&part;&Psi;/&part;x = <span class="font-bold">(ik)</span>&Psi;</div>
+            <div class="text-blue-700">&part;&sup2;&Psi;/&part;x&sup2; = <span class="font-bold">-k&sup2;</span>&Psi;</div>
+            <div class="text-red-600">&part;&Psi;/&part;t = <span class="font-bold">(-i&omega;)</span>&Psi;</div>
+            <div class="pt-0.5 border-t border-slate-200 text-violet-700 font-bold">
+              i(&part;&Psi;/&part;t) = +&omega;&Psi;
+            </div>
+          </div>
+        </div>
+
+        <!-- Kartu Kutipan Interaktif Freeman Dyson -->
+        <div id="dysonQuoteCard" tabindex="0" role="button" aria-label="Kutipan Freeman Dyson, sorot atau ketuk untuk terjemahan Bahasa Indonesia" class="dyson-quote-card cursor-pointer p-2.5 rounded-lg bg-violet-50/85 border border-violet-200 text-[11px] flex flex-col justify-between transition hover:border-violet-400 hover:shadow-sm">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+              <span class="font-bold text-violet-900">Kutipan Freeman Dyson</span>
+              <span class="px-1.5 py-0.5 rounded-full bg-violet-200/80 text-violet-900 text-[10px] font-semibold">
+                Sorot / ketuk: ID
+              </span>
+            </div>
+            <blockquote class="italic text-slate-800 leading-relaxed">
+              &ldquo;Schr&ouml;dinger put the square root of minus one into the equation, and suddenly it made sense. Suddenly it became a wave equation instead of a heat conduction equation... And that square root of minus one means that nature works with complex numbers and not with real numbers.&rdquo;
+            </blockquote>
+          </div>
+          <div class="dyson-translation border-t border-violet-200 pt-1.5 text-slate-700 leading-relaxed">
+            <span class="font-bold text-violet-800 block mb-0.5">Terjemahan Bahasa Indonesia:</span>
+            &ldquo;Schr&ouml;dinger memasukkan akar kuadrat dari minus satu ke dalam persamaan tersebut, dan seketika semuanya menjadi masuk akal. Persamaan itu tiba-tiba berubah menjadi persamaan gelombang, alih-alih persamaan konduksi panas... Dan akar kuadrat dari minus satu itu berarti bahwa alam bekerja menggunakan bilangan kompleks, bukan bilangan real.&rdquo;
           </div>
         </div>
       </div>
@@ -613,8 +741,8 @@
   </main>
 
   <!-- BANNER / CATATAN BAWAH -->
-  <footer class="mt-6 border-t border-[#E2DBD0] bg-[#F3EFE6]/90 py-4 px-4 text-center">
-    <p class="text-xs sm:text-sm font-semibold text-slate-700 tracking-wide">
+  <footer class="mt-3 border-t border-[#E2DBD0] bg-[#F3EFE6]/90 py-2.5 px-3 text-center">
+    <p class="text-xs font-semibold text-slate-700 tracking-wide">
       Simulasi Interaktif Fisika Bilangan Imajiner &bull; Eko Sujarwanto &bull; Pendidikan Fisika Universitas Siliwangi
     </p>
   </footer>
@@ -1147,17 +1275,17 @@
     function updateB2UI() {
       document.querySelectorAll('.b2-stage-btn').forEach((btn, idx) => {
         if (idx === b2State.stage) {
-          btn.className = 'b2-stage-btn w-full text-left p-2.5 rounded-xl border border-violet-400 bg-violet-50 text-violet-900 text-xs sm:text-sm font-bold transition';
+          btn.className = 'b2-stage-btn w-full text-left px-2.5 py-1.5 rounded-lg border border-violet-400 bg-violet-50 text-violet-900 text-[11px] leading-snug font-bold transition';
         } else {
-          btn.className = 'b2-stage-btn w-full text-left p-2.5 rounded-xl border border-[#E2DBD0] bg-[#F3EFE6] text-slate-700 text-xs sm:text-sm font-semibold transition';
+          btn.className = 'b2-stage-btn w-full text-left px-2.5 py-1.5 rounded-lg border border-[#E2DBD0] bg-[#F3EFE6] text-slate-700 text-[11px] leading-snug font-semibold transition';
         }
       });
 
       document.querySelectorAll('.b2-root-pair').forEach((btn, idx) => {
         if (idx === b2State.pairIdx) {
-          btn.className = 'b2-root-pair p-2 rounded-xl border border-violet-500 bg-violet-600 text-white text-xs font-mono-math font-bold text-left flex justify-between items-center';
+          btn.className = 'b2-root-pair px-2 py-1.5 rounded-lg border border-violet-400 bg-violet-600 text-white text-[11px] font-mono-math font-bold text-left flex justify-between items-center';
         } else {
-          btn.className = 'b2-root-pair p-2 rounded-xl border border-[#E2DBD0] bg-[#F3EFE6] text-slate-800 text-xs font-mono-math font-semibold text-left flex justify-between items-center';
+          btn.className = 'b2-root-pair px-2 py-1.5 rounded-lg border border-[#E2DBD0] bg-[#F3EFE6] text-slate-800 text-[11px] font-mono-math font-semibold text-left flex justify-between items-center';
         }
       });
 
@@ -1165,8 +1293,8 @@
       const texts = [
         `<strong>0. Apa Masalahnya dengan x&sup3; = 15x + 4?</strong> Grafik di kiri membuktikan kurva memotong sumbu-x di <strong>3 titik real</strong> (<span class="font-mono-math">4</span>, <span class="font-mono-math">-0.27</span>, dan <span class="font-mono-math">-3.73</span>). Anehnya, saat rumus kubik Cardano dipakai untuk mencari solusi yang jelas-jelas nyata itu, muncul akar bilangan negatif <span class="font-mono-math">&radic;-121</span>!`,
         `<strong>1. Langkah Cardano (Pecah x = u + v):</strong> Cardano memisalkan <span class="font-mono-math">x = u + v</span>, lalu memangkatkan tiga: <span class="font-mono-math">(u+v)&sup3; = 3uv(u+v) + (u&sup3;+v&sup3;)</span>. Dicocokkan dengan <span class="font-mono-math">x&sup3; = 15x + 4</span>, didapat dua syarat sederhana: <span class="font-mono-math">u&sup3; + v&sup3; = 4</span> dan <span class="font-mono-math">uv = 5</span> (<span class="font-mono-math">u&sup3;v&sup3; = 125</span>).`,
-        `<strong>2. Paradoks &radic;-121 (Luas Negatif):</strong> Mencari dua bilangan berjumlah 4 dan berproduk 125 menghasilkan persamaan kuadrat <span class="font-mono-math">t&sup2; - 4t + 125 = 0</span>, sehingga <span class="font-mono-math">u&sup3; = 2 + &radic;-121</span> dan <span class="font-mono-math">v&sup3; = 2 - &radic;-121</span>. Karena menganggap <span class="font-mono-math">&radic;-121</span> sebagai &ldquo;luas persegi negatif&rdquo; yang mustahil, Cardano menyerah di titik ini.`,
-        `<strong>3. Terobosan Bombelli (Terima i = &radic;-1):</strong> Rafael Bombelli berani memperlakukan <span class="font-mono-math">&radic;-1 = i</span> sebagai bilangan baru yang sah (<span class="font-mono-math">&radic;-121 = 11i</span>). Ia membuktikan bahwa akar pangkat tiga dari <span class="font-mono-math">2 &plusmn; 11i</span> adalah pasangan vektor konjugat di bidang kanan: <span class="font-mono-math">(${p.re.toFixed(2)} + ${p.im.toFixed(2)}i)</span> dan <span class="font-mono-math">(${p.re.toFixed(2)} - ${p.im.toFixed(2)}i)</span>.`,
+        `<strong>2. Paradoks &radic;-121 (Luas Negatif):</strong> Mencari dua bilangan berjumlah 4 dan berproduk 125 menghasilkan <span class="font-mono-math">t&sup2; - 4t + 125 = 0</span>, sehingga <span class="font-mono-math">u&sup3; = 2 + &radic;-121</span> dan <span class="font-mono-math">v&sup3; = 2 - &radic;-121</span>. Karena menganggap <span class="font-mono-math">&radic;-121</span> sebagai &ldquo;luas persegi negatif&rdquo; yang mustahil, Cardano menyerah di titik ini.`,
+        `<strong>3. Terobosan Bombelli (Terima i = &radic;-1):</strong> Rafael Bombelli memperlakukan <span class="font-mono-math">&radic;-1 = i</span> sebagai bilangan baru yang sah (<span class="font-mono-math">&radic;-121 = 11i</span>). Ia membuktikan bahwa akar pangkat tiga dari <span class="font-mono-math">2 &plusmn; 11i</span> adalah pasangan vektor konjugat di bidang kanan: <span class="font-mono-math">(${p.re.toFixed(2)} + ${p.im.toFixed(2)}i)</span> dan <span class="font-mono-math">(${p.re.toFixed(2)} - ${p.im.toFixed(2)}i)</span>.`,
         `<strong>4. Penjumlahan &amp; Eliminasi (+i dan -i):</strong> Ketika kedua vektor konjugat dijumlahkan, komponen imajiner atas (<span class="font-mono-math">+${p.im.toFixed(2)}i</span>) dan bawah (<span class="font-mono-math">-${p.im.toFixed(2)}i</span>) <strong>saling meniadakan tepat ke nol</strong>, sehingga mendarat mulus di bilangan real <strong>${p.label}</strong>!`
       ];
       document.getElementById('b2NarrativeBox').innerHTML = texts[b2State.stage];
@@ -1178,8 +1306,9 @@
       const { ctx, w, h } = setup;
       ctx.clearRect(0, 0, w, h);
 
-      const midX = w * 0.48;
-      // Garis pemisah dua panel
+      const midX = w * 0.46;
+
+      // Pembatas vertikal dua panel
       ctx.strokeStyle = '#E2DBD0';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
@@ -1187,82 +1316,95 @@
       ctx.lineTo(midX, h - 16);
       ctx.stroke();
 
-      // --- PANEL KIRI: KURVA REAL f(x) = x^3 - 15x - 4 ---
+      // --- PANEL KIRI: KURVA REAL y = x^3 - 15x - 4 ---
       const gCx = midX * 0.52;
       const gCy = h * 0.52;
-      const gxScale = (midX * 0.78) / 9; // -4.5 .. 4.5
-      const gyScale = (h * 0.76) / 60;   // -30 .. 30
+      const scaleX = (midX - 48) / 10; // x dalam [-5, 5]
+      const scaleY = (h - 70) / 70;   // y dalam [-35, 35]
 
-      ctx.font = 'bold 13px Inter, sans-serif';
       ctx.fillStyle = '#1E293B';
-      ctx.fillText('1. Dunia Real: f(x) = x³ - 15x - 4', 16, 26);
+      ctx.font = 'bold 12px Inter, sans-serif';
+      ctx.fillText('1. Grafik Fungsi Real: y = x³ - 15x - 4', 14, 24);
 
-      // Sumbu koordinat kiri
-      drawArrow(ctx, 18, gCy, midX - 18, gCy, '#64748B', 1.4);
-      drawArrow(ctx, gCx, h - 22, gCx, 36, '#64748B', 1.4);
+      // Grid ringan
+      ctx.strokeStyle = '#F1ECE1';
+      ctx.lineWidth = 1;
+      for (let gx = -4; gx <= 4; gx += 2) {
+        const px = gCx + gx * scaleX;
+        ctx.beginPath();
+        ctx.moveTo(px, 34);
+        ctx.lineTo(px, h - 22);
+        ctx.stroke();
+      }
 
-      // Kurva kubik
+      // Sumbu X dan Y
+      drawArrow(ctx, 16, gCy, midX - 16, gCy, '#64748B', 1.5);
+      drawArrow(ctx, gCx, h - 22, gCx, 36, '#64748B', 1.5);
+      ctx.font = '11px JetBrains Mono, monospace';
+      ctx.fillStyle = '#64748B';
+      ctx.fillText('x', midX - 24, gCy - 6);
+      ctx.fillText('y', gCx + 6, 44);
+
+      // Kurva kubik y = x^3 - 15x - 4
       ctx.strokeStyle = '#1D4ED8';
-      ctx.lineWidth = 2.6;
+      ctx.lineWidth = 2.5;
       ctx.beginPath();
-      for (let i = 0; i <= 160; i++) {
-        const xv = -4.4 + (i / 160) * 8.8;
+      let started = false;
+      for (let i = 0; i <= 200; i++) {
+        const xv = -4.6 + (i / 200) * 9.2;
         const yv = xv * xv * xv - 15 * xv - 4;
-        const sx = gCx + xv * gxScale;
-        const sy = gCy - yv * gyScale;
-        if (sy >= 36 && sy <= h - 22) {
-          if (i === 0) ctx.moveTo(sx, sy);
-          else ctx.lineTo(sx, sy);
+        const px = gCx + xv * scaleX;
+        const py = gCy - yv * scaleY;
+        if (py >= 34 && py <= h - 20) {
+          if (!started) {
+            ctx.moveTo(px, py);
+            started = true;
+          } else {
+            ctx.lineTo(px, py);
+          }
+        } else {
+          started = false;
         }
       }
       ctx.stroke();
 
-      // 3 titik akar real
+      // Plot ketiga akar real di sumbu-x
       b2Pairs.forEach((pair, idx) => {
-        const rx = gCx + pair.root * gxScale;
+        const rx = gCx + pair.root * scaleX;
         const isSel = idx === b2State.pairIdx;
         ctx.fillStyle = isSel ? '#059669' : '#94A3B8';
         ctx.beginPath();
-        ctx.arc(rx, gCy, isSel ? 7 : 4.5, 0, Math.PI * 2);
+        ctx.arc(rx, gCy, isSel ? 6.5 : 4.5, 0, Math.PI * 2);
         ctx.fill();
         if (isSel) {
           ctx.strokeStyle = '#FFFFFF';
           ctx.lineWidth = 2;
           ctx.stroke();
           ctx.fillStyle = '#065F46';
-          ctx.font = 'bold 12px JetBrains Mono, monospace';
-          ctx.fillText(pair.label, rx - 28, gCy - 14);
+          ctx.font = 'bold 11px JetBrains Mono, monospace';
+          ctx.fillText(pair.label, rx - 24, gCy + 18);
         }
       });
 
-      // --- PANEL KANAN: BIDANG KOMPLEKS BOMBELLI ---
-      const cCx = midX + (w - midX) * 0.44;
+      // --- PANEL KANAN: BIDANG KOMPLEKS & PENIADAAN KONJUGAT ---
+      const rightW = w - midX;
+      const cCx = midX + rightW * 0.44;
       const cCy = h * 0.52;
-      const cScale = Math.min((w - midX) * 0.36, h * 0.34) / 4.2;
+      const cScale = Math.min(rightW * 0.14, h * 0.14);
 
-      ctx.font = 'bold 13px Inter, sans-serif';
       ctx.fillStyle = '#1E293B';
-      ctx.fillText('2. Jembatan Kompleks Bombelli', midX + 16, 26);
+      ctx.font = 'bold 12px Inter, sans-serif';
+      ctx.fillText('2. Jembatan Bilangan Kompleks (Bombelli)', midX + 14, 24);
 
-      // Grid halus kanan
-      ctx.strokeStyle = '#F1ECE1';
-      ctx.lineWidth = 1;
-      for (let u = -4; u <= 4; u++) {
-        ctx.beginPath();
-        ctx.moveTo(cCx + u * cScale, 42);
-        ctx.lineTo(cCx + u * cScale, h - 24);
-        ctx.stroke();
-      }
-
-      // Sumbu Real & Imajiner kanan
-      drawArrow(ctx, midX + 18, cCy, w - 18, cCy, '#1D4ED8', 1.6);
-      drawArrow(ctx, cCx, h - 24, cCx, 42, '#DC2626', 1.6);
-
+      // Sumbu Real & Imajiner
+      drawArrow(ctx, midX + 16, cCy, w - 16, cCy, '#1D4ED8', 1.5);
+      drawArrow(ctx, cCx, h - 22, cCx, 38, '#DC2626', 1.5);
       ctx.font = 'bold 11px Inter, sans-serif';
       ctx.fillStyle = '#1D4ED8';
-      ctx.fillText('Re', w - 34, cCy - 8);
+      ctx.fillText('Re', w - 34, cCy - 6);
       ctx.fillStyle = '#DC2626';
-      ctx.fillText('Im', cCx + 8, 52);
+      ctx.fillText('+Im', cCx + 6, 48);
+      ctx.fillText('-Im', cCx + 6, h - 26);
 
       const sel = b2Pairs[b2State.pairIdx];
       const uRePx = cCx + sel.re * cScale;
@@ -1271,48 +1413,45 @@
 
       if (b2State.stage === 0) {
         ctx.fillStyle = '#1E293B';
-        ctx.font = 'bold 13px Inter, sans-serif';
-        ctx.fillText('Teka-Teki Abad ke-16:', midX + 24, cCy - 52);
-        ctx.font = '12px Inter, sans-serif';
-        ctx.fillStyle = '#475569';
-        ctx.fillText('• x = 4 adalah jawaban nyata (4³ = 15·4 + 4)', midX + 24, cCy - 26);
-        ctx.fillText('• Namun rumus aljabar memunculkan √-121', midX + 24, cCy - 4);
-        ctx.fillStyle = '#7C3AED';
         ctx.font = 'bold 12px Inter, sans-serif';
-        ctx.fillText('Klik Tahap 1 → 4 untuk melihat jalan keluarnya!', midX + 24, cCy + 26);
+        ctx.fillText('Teka-Teki Abad ke-16:', midX + 22, cCy - 52);
+        ctx.font = '11px Inter, sans-serif';
+        ctx.fillStyle = '#475569';
+        ctx.fillText('• x = 4 adalah jawaban nyata (4³ = 15·4 + 4)', midX + 22, cCy - 28);
+        ctx.fillText('• Namun rumus aljabar memunculkan √-121', midX + 22, cCy - 8);
+        ctx.fillStyle = '#7C3AED';
+        ctx.font = 'bold 11px Inter, sans-serif';
+        ctx.fillText('Klik Tahap 1 → 4 untuk melihat jalan keluarnya!', midX + 22, cCy + 22);
       } else if (b2State.stage === 1) {
         ctx.fillStyle = '#1E3A8A';
-        ctx.font = 'bold 13px JetBrains Mono, monospace';
-        ctx.fillText('Misalkan: x = u + v', midX + 24, cCy - 56);
-        ctx.font = '12px JetBrains Mono, monospace';
+        ctx.font = 'bold 12px JetBrains Mono, monospace';
+        ctx.fillText('Misalkan: x = u + v', midX + 22, cCy - 56);
+        ctx.font = '11px JetBrains Mono, monospace';
         ctx.fillStyle = '#334155';
-        ctx.fillText('• Syarat 1: u³ + v³ = 4', midX + 24, cCy - 30);
-        ctx.fillText('• Syarat 2: 3uv = 15 → uv = 5', midX + 24, cCy - 8);
-        ctx.fillText('• Maka: u³ · v³ = 5³ = 125', midX + 24, cCy + 14);
+        ctx.fillText('• Syarat 1: u³ + v³ = 4', midX + 22, cCy - 32);
+        ctx.fillText('• Syarat 2: 3uv = 15 → uv = 5', midX + 22, cCy - 12);
+        ctx.fillText('• Maka: u³ · v³ = 5³ = 125', midX + 22, cCy + 8);
         ctx.fillStyle = '#059669';
-        ctx.font = 'bold 12px Inter, sans-serif';
-        ctx.fillText('Masalah berubah menjadi persamaan kuadrat!', midX + 24, cCy + 42);
+        ctx.font = 'bold 11px Inter, sans-serif';
+        ctx.fillText('Masalah berubah menjadi persamaan kuadrat!', midX + 22, cCy + 36);
       } else if (b2State.stage === 2) {
-        // Tampilkan 2 + 11i dan 2 - 11i sebelum diakarkan
         ctx.fillStyle = '#7C3AED';
-        ctx.font = 'bold 13px JetBrains Mono, monospace';
-        ctx.fillText('u³ = 2 + √-121  (2 + 11i)', midX + 24, cCy - 52);
-        ctx.fillText('v³ = 2 - √-121  (2 - 11i)', midX + 24, cCy + 64);
-        ctx.font = '12px Inter, sans-serif';
+        ctx.font = 'bold 12px JetBrains Mono, monospace';
+        ctx.fillText('u³ = 2 + √-121  (2 + 11i)', midX + 22, cCy - 52);
+        ctx.fillText('v³ = 2 - √-121  (2 - 11i)', midX + 22, cCy + 64);
+        ctx.font = '11px Inter, sans-serif';
         ctx.fillStyle = '#DC2626';
-        ctx.fillText('Kebuntuan Cardano: √-121 dianggap mustahil!', midX + 24, cCy - 14);
+        ctx.fillText('Kebuntuan Cardano: √-121 dianggap mustahil!', midX + 22, cCy - 14);
       }
 
       if (b2State.stage >= 3) {
-        // Vektor u (atas) & vektor v (bawah)
         drawArrow(ctx, cCx, cCy, uRePx, uImTopPx, '#7C3AED', 2.6);
         drawArrow(ctx, cCx, cCy, uRePx, uImBotPx, '#9333EA', 2.6);
 
-        // Garis komponen imajiner +bi dan -bi
         ctx.save();
         ctx.setLineDash([4, 4]);
         ctx.strokeStyle = '#DC2626';
-        ctx.lineWidth = 1.8;
+        ctx.lineWidth = 1.6;
         ctx.beginPath();
         ctx.moveTo(uRePx, cCy);
         ctx.lineTo(uRePx, uImTopPx);
@@ -1328,18 +1467,15 @@
       }
 
       if (b2State.stage === 4) {
-        // Animasi penjumlahan vektor u + v -> mendarat tepat di sumbu Real!
         const m = b2State.mergeAnim;
         const sumX = cCx + (sel.re + m * sel.re) * cScale;
         const sumY = cCy - ((1 - m) * sel.im) * cScale;
 
-        // Vektor translasi v dari ujung u
         drawArrow(ctx, uRePx, uImTopPx, sumX, sumY, '#059669', 2.8);
 
-        // Titik hasil akhir
         ctx.fillStyle = '#059669';
         ctx.beginPath();
-        ctx.arc(sumX, sumY, 7, 0, Math.PI * 2);
+        ctx.arc(sumX, sumY, 6.5, 0, Math.PI * 2);
         ctx.fill();
         ctx.strokeStyle = '#FFFFFF';
         ctx.lineWidth = 2;
@@ -1347,7 +1483,7 @@
 
         if (m > 0.85) {
           ctx.fillStyle = '#065F46';
-          ctx.font = 'bold 13px JetBrains Mono, monospace';
+          ctx.font = 'bold 12px JetBrains Mono, monospace';
           ctx.fillText(`u + v = ${sel.root.toFixed(2)} (REAL!)`, sumX - 36, sumY - 14);
         }
       }
@@ -1370,17 +1506,8 @@
       });
     });
 
-    document.querySelectorAll('.b2-root-pair').forEach(btn => {
-      btn.addEventListener('click', () => {
-        b2State.pairIdx = parseInt(btn.dataset.pair, 10);
-        if (b2State.stage < 2) b2State.stage = 3;
-        b2State.mergeAnim = 0;
-        updateB2UI();
-      });
-    });
-
     // =========================================================================
-    // BAB 3: ROTASI PERKALIAN i & RUMUS EULER (2D SIN/COS + HELIKS 3D)
+    // BAB 3: ROTASI PERKALIAN i & RUMUS EULER e^(ix) = cos(x) + i sin(x)
     // =========================================================================
     const canvasB3 = document.getElementById('canvasBab3');
     const b3State = {
@@ -1391,10 +1518,10 @@
       animAngle: 0,
       targetAngle: 0,
       autoRot: false,
-      autoTimer: 0,
-      draggingPoint: false,
+      autoRotTimer: 0,
+      draggingVec: false,
       angleX: Math.PI / 4,
-      playingWave: false,
+      playingEuler: false,
       yaw: 0.62,
       pitch: 0.35,
       dragging3D: false,
@@ -1403,24 +1530,20 @@
     };
 
     function updateB3UI() {
-      const mod = ((b3State.step % 4) + 4) % 4;
-      document.querySelectorAll('.b3-cycle').forEach(el => {
-        const isCur = parseInt(el.dataset.mod, 10) === mod;
-        el.className = isCur
-          ? 'b3-cycle py-1.5 rounded-lg text-center text-xs font-mono-math font-bold bg-violet-600 text-white'
-          : 'b3-cycle py-1.5 rounded-lg text-center text-xs font-mono-math font-bold bg-[#F3EFE6] text-slate-600';
-      });
-
-      document.getElementById('b3ValRe').textContent = b3State.baseRe.toFixed(1);
-      document.getElementById('b3ValIm').textContent = b3State.baseIm.toFixed(1);
-      document.getElementById('b3SliderRe').value = b3State.baseRe;
-      document.getElementById('b3SliderIm').value = b3State.baseIm;
-
-      const deg = Math.round((b3State.angleX * 180) / Math.PI);
-      document.getElementById('b3ValAngle').textContent = `${b3State.angleX.toFixed(2)} rad (${deg}°)`;
-      document.getElementById('b3SliderAngle').value = b3State.angleX;
+      const exprEl = document.getElementById('b3ReadoutExpr');
+      const reEl = document.getElementById('b3ReadoutRe');
+      const imEl = document.getElementById('b3ReadoutIm');
+      const narrEl = document.getElementById('b3NarrativeBox');
 
       if (b3State.submode === 'rot') {
+        const mod = ((b3State.step % 4) + 4) % 4;
+        document.querySelectorAll('.b3-cycle').forEach(pill => {
+          const isCur = parseInt(pill.dataset.mod, 10) === mod;
+          pill.className = isCur
+            ? 'b3-cycle py-1 rounded-md text-center text-[11px] font-mono-math font-bold bg-violet-600 text-white'
+            : 'b3-cycle py-1 rounded-md text-center text-[11px] font-mono-math font-bold bg-[#F3EFE6] text-slate-600';
+        });
+
         let r = b3State.baseRe;
         let im = b3State.baseIm;
         for (let k = 0; k < mod; k++) {
@@ -1429,15 +1552,35 @@
           r = nr;
           im = ni;
         }
-        document.getElementById('b3ReadoutExpr').innerHTML = `z&#8320; &middot; i<sup>${b3State.step}</sup> (${b3State.step * 90}&deg;)`;
-        document.getElementById('b3ReadoutRe').textContent = r.toFixed(3);
-        document.getElementById('b3ReadoutIm').textContent = `${im.toFixed(3)}i`;
+
+        document.getElementById('b3ValRe').textContent = b3State.baseRe.toFixed(1);
+        document.getElementById('b3ValIm').textContent = b3State.baseIm.toFixed(1);
+        document.getElementById('b3SliderRe').value = b3State.baseRe;
+        document.getElementById('b3SliderIm').value = b3State.baseIm;
+
+        exprEl.innerHTML = `z&#8320; &middot; i<sup>${b3State.step}</sup> (${b3State.step * 90}&deg;)`;
+        reEl.textContent = r.toFixed(3);
+        imEl.textContent = `${im.toFixed(3)}i`;
+
+        narrEl.innerHTML = `Mengalikan bilangan kompleks dengan <strong>i</strong> memutar vektor sebesar <strong>90&deg;</strong> berlawanan arah jarum jam. Setelah 2 kali (<span class="font-mono-math">i&sup2; = -1</span>) arahnya berbalik 180&deg;, dan setelah 4 kali (<span class="font-mono-math">i&sup4; = 1</span>) kembali ke posisi awal.`;
       } else {
-        const c = Math.cos(b3State.angleX);
-        const s = Math.sin(b3State.angleX);
-        document.getElementById('b3ReadoutExpr').innerHTML = `e<sup>i(${b3State.angleX.toFixed(2)})</sup> = cos(x) + i sin(x)`;
-        document.getElementById('b3ReadoutRe').textContent = c.toFixed(3);
-        document.getElementById('b3ReadoutIm').textContent = `${s.toFixed(3)}i`;
+        const x = b3State.angleX;
+        const deg = (x * 180 / Math.PI).toFixed(0);
+        const c = Math.cos(x);
+        const s = Math.sin(x);
+
+        document.getElementById('b3ValAngle').textContent = `${x.toFixed(2)} rad (${deg}°)`;
+        document.getElementById('b3SliderAngle').value = x;
+
+        exprEl.innerHTML = `e<sup>i(${x.toFixed(2)})</sup>`;
+        reEl.textContent = `cos(x) = ${c.toFixed(3)}`;
+        imEl.textContent = `sin(x) = ${s.toFixed(3)}`;
+
+        if (b3State.submode === 'euler2d') {
+          narrEl.innerHTML = `Titik yang berputar pada lingkaran satuan <span class="font-mono-math">e<sup>ix</sup></span> memproyeksikan bayangan vertikal <strong>sin(x)</strong> (merah) dan bayangan horizontal <strong>cos(x)</strong> (biru) secara bersamaan sepanjang sumbu fase <span class="font-mono-math">x</span>.`;
+        } else {
+          narrEl.innerHTML = `Dalam ruang 3D, fungsi <span class="font-mono-math">e<sup>ix</sup> = cos(x) + i sin(x)</span> membentuk <strong>spiral heliks</strong>. Proyeksinya ke dinding menghasilkan gelombang <span class="font-mono-math">sin(x)</span>, sedangkan proyeksinya ke lantai menghasilkan gelombang <span class="font-mono-math">cos(x)</span>.`;
+        }
       }
     }
 
@@ -1459,6 +1602,9 @@
           ctx.beginPath();
           ctx.moveTo(cx + u * scale, 18);
           ctx.lineTo(cx + u * scale, h - 18);
+          ctx.stroke();
+
+          ctx.beginPath();
           ctx.moveTo(18, cy - u * scale);
           ctx.lineTo(w - 18, cy - u * scale);
           ctx.stroke();
@@ -1469,36 +1615,43 @@
           ctx.save();
           ctx.strokeStyle = 'rgba(124, 58, 237, 0.25)';
           ctx.setLineDash([5, 5]);
-          ctx.lineWidth = 1.6;
+          ctx.lineWidth = 1.5;
           ctx.beginPath();
           ctx.arc(cx, cy, radius * scale, 0, Math.PI * 2);
           ctx.stroke();
           ctx.restore();
         }
 
-        // Sumbu Re & Im
-        drawArrow(ctx, 22, cy, w - 22, cy, '#1D4ED8', 1.8);
-        drawArrow(ctx, cx, h - 22, cx, 22, '#DC2626', 1.8);
+        // Sumbu utama
+        drawArrow(ctx, 20, cy, w - 20, cy, '#1D4ED8', 1.8);
+        drawArrow(ctx, cx, h - 20, cx, 20, '#DC2626', 1.8);
 
         ctx.font = 'bold 12px Inter, sans-serif';
         ctx.fillStyle = '#1D4ED8';
-        ctx.fillText('Sumbu Real (Re)', w - 115, cy - 10);
+        ctx.fillText('Real (Re)', w - 72, cy - 8);
         ctx.fillStyle = '#DC2626';
-        ctx.fillText('Sumbu Imajiner (Im)', cx + 10, 32);
+        ctx.fillText('Imajiner (Im)', cx + 8, 30);
+
+        ctx.font = '11px JetBrains Mono, monospace';
+        ctx.fillStyle = '#64748B';
+        [-2, -1, 1, 2].forEach(u => {
+          ctx.fillText(String(u), cx + u * scale - 5, cy + 15);
+          ctx.fillText(`${u}i`, cx + 7, cy - u * scale + 4);
+        });
 
         // 4 titik siklus kuadran
         const baseAng = Math.atan2(b3State.baseIm, b3State.baseRe);
         for (let q = 0; q < 4; q++) {
-          const a = baseAng + q * (Math.PI / 2);
-          ctx.fillStyle = 'rgba(124, 58, 237, 0.25)';
+          const qa = baseAng + q * (Math.PI / 2);
+          ctx.fillStyle = 'rgba(124, 58, 237, 0.28)';
           ctx.beginPath();
-          ctx.arc(cx + radius * Math.cos(a) * scale, cy - radius * Math.sin(a) * scale, 4.5, 0, Math.PI * 2);
+          ctx.arc(cx + radius * Math.cos(qa) * scale, cy - radius * Math.sin(qa) * scale, 4.5, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        const totAng = baseAng + b3State.animAngle;
-        const curRe = radius * Math.cos(totAng);
-        const curIm = radius * Math.sin(totAng);
+        const totalAng = baseAng + b3State.animAngle;
+        const curRe = radius * Math.cos(totalAng);
+        const curIm = radius * Math.sin(totalAng);
         const px = cx + curRe * scale;
         const py = cy - curIm * scale;
 
@@ -1506,23 +1659,21 @@
         if (Math.abs(b3State.animAngle) > 0.02 && radius > 0.1) {
           ctx.save();
           ctx.strokeStyle = '#059669';
-          ctx.lineWidth = 2.4;
+          ctx.lineWidth = 2.2;
           ctx.beginPath();
-          ctx.arc(cx, cy, Math.min(40, radius * scale * 0.45), -baseAng, -totAng, b3State.animAngle > 0);
+          ctx.arc(cx, cy, Math.min(38, radius * scale * 0.45), -baseAng, -totalAng, b3State.animAngle > 0);
           ctx.stroke();
           ctx.restore();
         }
 
-        // Proyeksi Re & Im
+        // Proyeksi putus-putus
         ctx.save();
         ctx.setLineDash([4, 4]);
-        ctx.lineWidth = 1.6;
         ctx.strokeStyle = '#1D4ED8';
         ctx.beginPath();
         ctx.moveTo(px, py);
         ctx.lineTo(px, cy);
         ctx.stroke();
-
         ctx.strokeStyle = '#DC2626';
         ctx.beginPath();
         ctx.moveTo(px, py);
@@ -1530,31 +1681,35 @@
         ctx.stroke();
         ctx.restore();
 
-        drawArrow(ctx, cx, cy, px, py, '#7C3AED', 3.2);
+        // Vektor utama
+        drawArrow(ctx, cx, cy, px, py, '#7C3AED', 3);
+
         ctx.fillStyle = '#7C3AED';
         ctx.beginPath();
-        ctx.arc(px, py, 7, 0, Math.PI * 2);
+        ctx.arc(px, py, 6.5, 0, Math.PI * 2);
         ctx.fill();
         ctx.strokeStyle = '#FFFFFF';
         ctx.lineWidth = 2;
         ctx.stroke();
 
         const sign = curIm >= 0 ? '+' : '-';
-        ctx.font = 'bold 13px JetBrains Mono, monospace';
+        ctx.font = 'bold 12px JetBrains Mono, monospace';
         ctx.fillStyle = '#5B21B6';
-        ctx.fillText(`${curRe.toFixed(2)} ${sign} ${Math.abs(curIm).toFixed(2)}i`, px + 12, py - 10);
-
+        ctx.fillText(`${curRe.toFixed(2)} ${sign} ${Math.abs(curIm).toFixed(2)}i`, px + 10, py - 8);
       } else if (b3State.submode === 'euler2d') {
-        const leftW = Math.min(w * 0.38, 300);
-        const rightX = leftW + 32;
-        const rightW = w - rightX - 20;
+        const leftW = Math.min(w * 0.38, 260);
+        const rightX = leftW + 28;
+        const rightW = w - rightX - 18;
+
         const ucX = leftW * 0.52;
         const ucY = h * 0.5;
         const R = Math.min(leftW * 0.36, h * 0.32);
 
         const x = b3State.angleX;
-        const px = ucX + Math.cos(x) * R;
-        const py = ucY - Math.sin(x) * R;
+        const c = Math.cos(x);
+        const s = Math.sin(x);
+        const px = ucX + c * R;
+        const py = ucY - s * R;
 
         // Lingkaran satuan
         ctx.strokeStyle = '#CBD5E1';
@@ -1566,8 +1721,7 @@
         drawArrow(ctx, ucX - R - 18, ucY, ucX + R + 20, ucY, '#1D4ED8', 1.5);
         drawArrow(ctx, ucX, ucY + R + 18, ucX, ucY - R - 20, '#DC2626', 1.5);
 
-        // Komponen cos & sin pada lingkaran
-        ctx.lineWidth = 3.2;
+        ctx.lineWidth = 3;
         ctx.strokeStyle = '#1D4ED8';
         ctx.beginPath();
         ctx.moveTo(ucX, ucY);
@@ -1582,179 +1736,230 @@
 
         drawArrow(ctx, ucX, ucY, px, py, '#7C3AED', 2.8);
 
-        // Plot sin(x) atas & cos(x) bawah
+        // Gelombang sin(x) & cos(x)
         const maxX = Math.PI * 4;
-        const amp = Math.min(h * 0.16, R * 0.72);
+        const topY = h * 0.27;
+        const botY = h * 0.75;
+        const amp = Math.min(h * 0.17, R * 0.72);
 
-        function plotWave(cyWave, title, color, fn) {
-          ctx.font = 'bold 12px Inter, sans-serif';
-          ctx.fillStyle = color;
-          ctx.fillText(title, rightX, cyWave - amp - 12);
+        function drawWave(cyWave, title, col, fn) {
+          ctx.font = 'bold 11px Inter, sans-serif';
+          ctx.fillStyle = col;
+          ctx.fillText(title, rightX, cyWave - amp - 10);
 
           drawArrow(ctx, rightX, cyWave, rightX + rightW + 8, cyWave, '#64748B', 1.3);
-          ctx.strokeStyle = color;
-          ctx.globalAlpha = 0.22;
-          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#64748B';
+          ctx.lineWidth = 1.3;
           ctx.beginPath();
-          for (let i = 0; i <= 180; i++) {
-            const t = (i / 180) * maxX;
-            const wx = rightX + (t / maxX) * rightW;
-            const wy = cyWave - fn(t) * amp;
-            if (i === 0) ctx.moveTo(wx, wy);
-            else ctx.lineTo(wx, wy);
+          ctx.moveTo(rightX, cyWave - amp - 6);
+          ctx.lineTo(rightX, cyWave + amp + 6);
+          ctx.stroke();
+
+          ctx.strokeStyle = col;
+          ctx.globalAlpha = 0.22;
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          for (let i = 0; i <= 160; i++) {
+            const t = (i / 160) * maxX;
+            const vx = rightX + (t / maxX) * rightW;
+            const vy = cyWave - fn(t) * amp;
+            if (i === 0) ctx.moveTo(vx, vy);
+            else ctx.lineTo(vx, vy);
           }
           ctx.stroke();
 
           ctx.globalAlpha = 1;
-          ctx.lineWidth = 3;
+          ctx.lineWidth = 2.6;
           ctx.beginPath();
-          const steps = Math.max(2, Math.floor((x / maxX) * 180));
+          const steps = Math.max(2, Math.floor((x / maxX) * 160));
           for (let i = 0; i <= steps; i++) {
             const t = (i / steps) * x;
-            const wx = rightX + (t / maxX) * rightW;
-            const wy = cyWave - fn(t) * amp;
-            if (i === 0) ctx.moveTo(wx, wy);
-            else ctx.lineTo(wx, wy);
+            const vx = rightX + (t / maxX) * rightW;
+            const vy = cyWave - fn(t) * amp;
+            if (i === 0) ctx.moveTo(vx, vy);
+            else ctx.lineTo(vx, vy);
           }
           ctx.stroke();
 
-          return { wx: rightX + (x / maxX) * rightW, wy: cyWave - fn(x) * amp };
+          return {
+            wx: rightX + (x / maxX) * rightW,
+            wy: cyWave - fn(x) * amp
+          };
         }
 
-        const ptSin = plotWave(h * 0.27, 'Im(eⁱˣ) = sin(x)', '#DC2626', Math.sin);
-        const ptCos = plotWave(h * 0.75, 'Re(eⁱˣ) = cos(x)', '#1D4ED8', Math.cos);
+        const sinPt = drawWave(topY, 'Im(eⁱˣ) = sin(x)', '#DC2626', Math.sin);
+        const cosPt = drawWave(botY, 'Re(eⁱˣ) = cos(x)', '#1D4ED8', Math.cos);
 
-        // Garis penghubung proyeksi
         ctx.save();
         ctx.setLineDash([4, 4]);
-        ctx.lineWidth = 1.5;
+        ctx.lineWidth = 1.4;
         ctx.strokeStyle = '#DC2626';
         ctx.beginPath();
         ctx.moveTo(px, py);
-        ctx.lineTo(ptSin.wx, ptSin.wy);
+        ctx.lineTo(sinPt.wx, sinPt.wy);
         ctx.stroke();
 
         ctx.strokeStyle = '#1D4ED8';
         ctx.beginPath();
         ctx.moveTo(px, ucY);
-        ctx.lineTo(ptCos.wx, ptCos.wy);
+        ctx.lineTo(cosPt.wx, cosPt.wy);
         ctx.stroke();
         ctx.restore();
 
         [
-          { x: px, y: py, c: '#7C3AED' },
-          { x: ptSin.wx, y: ptSin.wy, c: '#DC2626' },
-          { x: ptCos.wx, y: ptCos.wy, c: '#1D4ED8' }
-        ].forEach(p => {
-          ctx.fillStyle = p.c;
+          { x: px, y: py, col: '#7C3AED' },
+          { x: sinPt.wx, y: sinPt.wy, col: '#DC2626' },
+          { x: cosPt.wx, y: cosPt.wy, col: '#1D4ED8' }
+        ].forEach(pt => {
+          ctx.fillStyle = pt.col;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, 5.5, 0, Math.PI * 2);
+          ctx.arc(pt.x, pt.y, 5.5, 0, Math.PI * 2);
           ctx.fill();
         });
-
       } else {
-        // MODE 3D HELIKS e^(ix)
+        // Mode C: Heliks 3D
         const cx = w * 0.5;
         const cy = h * 0.52;
-        const scaleR = Math.min(w, h) * 0.24;
-        const lenX = Math.min(w * 0.52, 420);
+        const scaleR = Math.min(w, h) * 0.23;
+        const lenX = Math.min(w * 0.54, 340);
         const maxX = Math.PI * 4;
 
         function proj3D(t, re, im) {
           const nx = ((t / maxX) - 0.5) * lenX;
           const ny = re * scaleR;
           const nz = im * scaleR;
+
           const cosY = Math.cos(b3State.yaw);
           const sinY = Math.sin(b3State.yaw);
           const cosP = Math.cos(b3State.pitch);
           const sinP = Math.sin(b3State.pitch);
+
           const x1 = nx * sinY + ny * cosY;
           const y1 = -nx * cosY + ny * sinY;
-          return { x: cx + x1, y: cy - (nz * cosP - y1 * sinP) };
+          const z1 = nz;
+
+          return {
+            x: cx + x1,
+            y: cy - (z1 * cosP - y1 * sinP)
+          };
         }
 
-        const o = proj3D(0, 0, 0);
-        drawArrow(ctx, o.x, o.y, proj3D(maxX * 1.06, 0, 0).x, proj3D(maxX * 1.06, 0, 0).y, '#64748B', 1.6);
-        drawArrow(ctx, o.x, o.y, proj3D(0, 1.35, 0).x, proj3D(0, 1.35, 0).y, '#1D4ED8', 1.6);
-        drawArrow(ctx, o.x, o.y, proj3D(0, 0, 1.35).x, proj3D(0, 0, 1.35).y, '#DC2626', 1.6);
+        const orig = proj3D(0, 0, 0);
+        const endX = proj3D(maxX * 1.06, 0, 0);
+        const endRe = proj3D(0, 1.35, 0);
+        const endIm = proj3D(0, 0, 1.35);
 
-        // Proyeksi gelombang cos(x) di lantai
+        drawArrow(ctx, orig.x, orig.y, endX.x, endX.y, '#64748B', 1.6);
+        drawArrow(ctx, orig.x, orig.y, endRe.x, endRe.y, '#1D4ED8', 1.6);
+        drawArrow(ctx, orig.x, orig.y, endIm.x, endIm.y, '#DC2626', 1.6);
+
+        ctx.font = 'bold 11px Inter, sans-serif';
+        ctx.fillStyle = '#64748B';
+        ctx.fillText('x', endX.x + 5, endX.y);
+        ctx.fillStyle = '#1D4ED8';
+        ctx.fillText('Re (cos)', endRe.x + 5, endRe.y);
+        ctx.fillStyle = '#DC2626';
+        ctx.fillText('Im (sin)', endIm.x + 5, endIm.y - 4);
+
+        // Bayangan cos(x) pada lantai im = -1.35
         ctx.strokeStyle = '#1D4ED8';
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 1.8;
         ctx.beginPath();
-        for (let i = 0; i <= 160; i++) {
-          const t = (i / 160) * b3State.angleX;
+        for (let i = 0; i <= 150; i++) {
+          const t = (i / 150) * b3State.angleX;
           const pt = proj3D(t, Math.cos(t), -1.35);
           if (i === 0) ctx.moveTo(pt.x, pt.y);
           else ctx.lineTo(pt.x, pt.y);
         }
         ctx.stroke();
 
-        // Proyeksi gelombang sin(x) di dinding
+        // Bayangan sin(x) pada dinding re = -1.35
         ctx.strokeStyle = '#DC2626';
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 1.8;
         ctx.beginPath();
-        for (let i = 0; i <= 160; i++) {
-          const t = (i / 160) * b3State.angleX;
+        for (let i = 0; i <= 150; i++) {
+          const t = (i / 150) * b3State.angleX;
           const pt = proj3D(t, -1.35, Math.sin(t));
           if (i === 0) ctx.moveTo(pt.x, pt.y);
           else ctx.lineTo(pt.x, pt.y);
         }
         ctx.stroke();
 
-        // Heliks 3D penuh redup
-        ctx.strokeStyle = 'rgba(124, 58, 237, 0.2)';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        for (let i = 0; i <= 200; i++) {
-          const t = (i / 200) * maxX;
-          const pt = proj3D(t, Math.cos(t), Math.sin(t));
-          if (i === 0) ctx.moveTo(pt.x, pt.y);
-          else ctx.lineTo(pt.x, pt.y);
-        }
-        ctx.stroke();
-
-        // Heliks 3D aktif
-        ctx.strokeStyle = '#7C3AED';
-        ctx.lineWidth = 3.5;
+        // Heliks penuh (redup)
+        ctx.strokeStyle = 'rgba(124, 58, 237, 0.22)';
+        ctx.lineWidth = 1.8;
         ctx.beginPath();
         for (let i = 0; i <= 180; i++) {
-          const t = (i / 180) * b3State.angleX;
+          const t = (i / 180) * maxX;
           const pt = proj3D(t, Math.cos(t), Math.sin(t));
           if (i === 0) ctx.moveTo(pt.x, pt.y);
           else ctx.lineTo(pt.x, pt.y);
         }
         ctx.stroke();
 
-        const cAx = proj3D(b3State.angleX, 0, 0);
-        const cTip = proj3D(b3State.angleX, Math.cos(b3State.angleX), Math.sin(b3State.angleX));
-        drawArrow(ctx, cAx.x, cAx.y, cTip.x, cTip.y, '#7C3AED', 2.6);
+        // Heliks aktif
+        ctx.strokeStyle = '#7C3AED';
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        for (let i = 0; i <= 160; i++) {
+          const t = (i / 160) * b3State.angleX;
+          const pt = proj3D(t, Math.cos(t), Math.sin(t));
+          if (i === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        }
+        ctx.stroke();
+
+        const curAxis = proj3D(b3State.angleX, 0, 0);
+        const curTip = proj3D(b3State.angleX, Math.cos(b3State.angleX), Math.sin(b3State.angleX));
+        const curFloor = proj3D(b3State.angleX, Math.cos(b3State.angleX), -1.35);
+        const curWall = proj3D(b3State.angleX, -1.35, Math.sin(b3State.angleX));
+
+        drawArrow(ctx, curAxis.x, curAxis.y, curTip.x, curTip.y, '#7C3AED', 2.6);
+
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = '#1D4ED8';
+        ctx.beginPath();
+        ctx.moveTo(curTip.x, curTip.y);
+        ctx.lineTo(curFloor.x, curFloor.y);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#DC2626';
+        ctx.beginPath();
+        ctx.moveTo(curTip.x, curTip.y);
+        ctx.lineTo(curWall.x, curWall.y);
+        ctx.stroke();
+        ctx.restore();
+
+        [
+          { pt: curTip, col: '#7C3AED' },
+          { pt: curFloor, col: '#1D4ED8' },
+          { pt: curWall, col: '#DC2626' }
+        ].forEach(it => {
+          ctx.fillStyle = it.col;
+          ctx.beginPath();
+          ctx.arc(it.pt.x, it.pt.y, 5, 0, Math.PI * 2);
+          ctx.fill();
+        });
       }
     }
 
-    // Event Submode Bab 3
+    // Event Bab 3
     function setB3Submode(mode) {
       b3State.submode = mode;
-      const btnRot = document.getElementById('b3SubRot');
-      const btnE2 = document.getElementById('b3SubEuler2D');
-      const btnE3 = document.getElementById('b3SubEuler3D');
-      [btnRot, btnE2, btnE3].forEach(b => {
-        b.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#F3EFE6] text-slate-700 hover:bg-slate-200 transition';
+      const map = {
+        rot: 'b3SubRot',
+        euler2d: 'b3SubEuler2D',
+        euler3d: 'b3SubEuler3D'
+      };
+      Object.entries(map).forEach(([k, id]) => {
+        document.getElementById(id).className = k === mode
+          ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-violet-600 text-white shadow-sm transition'
+          : 'px-2.5 py-1 rounded-lg text-xs font-bold bg-[#F3EFE6] text-slate-700 hover:bg-slate-200 transition';
       });
-
-      const activeBtn = mode === 'rot' ? btnRot : (mode === 'euler2d' ? btnE2 : btnE3);
-      activeBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-violet-600 text-white shadow-sm transition';
-
       document.getElementById('b3ControlsRot').classList.toggle('hidden', mode !== 'rot');
       document.getElementById('b3ControlsEuler').classList.toggle('hidden', mode === 'rot');
       document.getElementById('b3Camera3DBox').classList.toggle('hidden', mode !== 'euler3d');
-
-      const texts = {
-        rot: 'Mengalikan suatu bilangan dengan <strong>i</strong> setara dengan memutar vektornya sebesar <strong>90&deg;</strong> berlawanan arah jarum jam pada bidang kompleks.',
-        euler2d: 'Ketika rotasi terus berjalan sepanjang sumbu x (<span class="font-mono-math">e<sup>ix</sup></span>), proyeksi pada sumbu Real membentuk gelombang <strong>cos(x)</strong> dan proyeksi pada sumbu Imajiner membentuk gelombang <strong>sin(x)</strong>.',
-        euler3d: 'Dalam 3 dimensi, <span class="font-mono-math">e<sup>ix</sup></span> membentuk <strong>spiral heliks</strong>. Dari depan tampak sebagai lingkaran, dari samping tampak sebagai <span class="font-mono-math">sin(x)</span>, dan dari atas tampak sebagai <span class="font-mono-math">cos(x)</span>!'
-      };
-      document.getElementById('b3NarrativeBox').innerHTML = texts[mode];
       updateB3UI();
     }
 
@@ -1772,6 +1977,10 @@
       b3State.targetAngle = b3State.step * (Math.PI / 2);
       updateB3UI();
     });
+    document.getElementById('b3BtnAutoRot').addEventListener('click', (e) => {
+      b3State.autoRot = !b3State.autoRot;
+      e.target.textContent = b3State.autoRot ? 'Hentikan Putar' : 'Putar Otomatis';
+    });
     document.getElementById('b3BtnResetRot').addEventListener('click', () => {
       b3State.step = 0;
       b3State.targetAngle = 0;
@@ -1779,10 +1988,7 @@
       document.getElementById('b3BtnAutoRot').textContent = 'Putar Otomatis';
       updateB3UI();
     });
-    document.getElementById('b3BtnAutoRot').addEventListener('click', (e) => {
-      b3State.autoRot = !b3State.autoRot;
-      e.target.textContent = b3State.autoRot ? 'Hentikan' : 'Putar Otomatis';
-    });
+
     document.getElementById('b3SliderRe').addEventListener('input', (e) => {
       b3State.baseRe = parseFloat(e.target.value);
       updateB3UI();
@@ -1797,36 +2003,43 @@
       updateB3UI();
     });
     document.getElementById('b3BtnPlayEuler').addEventListener('click', (e) => {
-      b3State.playingWave = !b3State.playingWave;
-      e.target.textContent = b3State.playingWave ? 'Jeda Gelombang' : 'Putar Gelombang';
+      b3State.playingEuler = !b3State.playingEuler;
+      e.target.textContent = b3State.playingEuler ? 'Jeda Gelombang' : 'Putar Gelombang';
     });
     document.getElementById('b3BtnResetEuler').addEventListener('click', () => {
       b3State.angleX = 0;
-      b3State.playingWave = false;
+      b3State.playingEuler = false;
       document.getElementById('b3BtnPlayEuler').textContent = 'Putar Gelombang';
       updateB3UI();
     });
+
     document.querySelectorAll('.b3-preset-ang').forEach(btn => {
       btn.addEventListener('click', () => {
         b3State.angleX = parseFloat(btn.dataset.x);
         updateB3UI();
       });
     });
+
     document.querySelectorAll('.b3-cam-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         b3State.yaw = parseFloat(btn.dataset.yaw);
         b3State.pitch = parseFloat(btn.dataset.pitch);
+        document.querySelectorAll('.b3-cam-btn').forEach(b => {
+          b.className = 'b3-cam-btn py-1 px-1.5 rounded-md bg-[#F3EFE6] text-slate-700 text-[11px] font-semibold';
+        });
+        btn.className = 'b3-cam-btn py-1 px-1.5 rounded-md bg-violet-50 border border-violet-200 text-violet-800 text-[11px] font-semibold';
       });
     });
 
-    // Pointer interaksi Bab 3 (drag z0 di mode rot, drag kamera di mode euler3d)
     canvasB3.addEventListener('pointerdown', (e) => {
       if (b3State.submode === 'rot') {
-        b3State.draggingPoint = true;
+        b3State.draggingVec = true;
         const rect = canvasB3.getBoundingClientRect();
         const scale = Math.min(rect.width, rect.height) / 5.6;
-        b3State.baseRe = Math.max(-2.2, Math.min(2.2, Math.round(((e.clientX - rect.left - rect.width / 2) / scale) * 10) / 10));
-        b3State.baseIm = Math.max(-2.2, Math.min(2.2, Math.round((-(e.clientY - rect.top - rect.height / 2) / scale) * 10) / 10));
+        const r = (e.clientX - rect.left - rect.width / 2) / scale;
+        const im = -(e.clientY - rect.top - rect.height / 2) / scale;
+        b3State.baseRe = Math.max(-2.2, Math.min(2.2, Math.round(r * 10) / 10));
+        b3State.baseIm = Math.max(-2.2, Math.min(2.2, Math.round(im * 10) / 10));
         b3State.step = 0;
         b3State.targetAngle = 0;
         b3State.animAngle = 0;
@@ -1838,13 +2051,15 @@
       }
     });
     window.addEventListener('pointermove', (e) => {
-      if (b3State.draggingPoint) {
+      if (b3State.draggingVec && b3State.submode === 'rot') {
         const rect = canvasB3.getBoundingClientRect();
         const scale = Math.min(rect.width, rect.height) / 5.6;
-        b3State.baseRe = Math.max(-2.2, Math.min(2.2, Math.round(((e.clientX - rect.left - rect.width / 2) / scale) * 10) / 10));
-        b3State.baseIm = Math.max(-2.2, Math.min(2.2, Math.round((-(e.clientY - rect.top - rect.height / 2) / scale) * 10) / 10));
+        const r = (e.clientX - rect.left - rect.width / 2) / scale;
+        const im = -(e.clientY - rect.top - rect.height / 2) / scale;
+        b3State.baseRe = Math.max(-2.2, Math.min(2.2, Math.round(r * 10) / 10));
+        b3State.baseIm = Math.max(-2.2, Math.min(2.2, Math.round(im * 10) / 10));
         updateB3UI();
-      } else if (b3State.dragging3D) {
+      } else if (b3State.dragging3D && b3State.submode === 'euler3d') {
         b3State.yaw += (e.clientX - b3State.lastX) * 0.008;
         b3State.pitch = Math.max(-1.57, Math.min(1.57, b3State.pitch + (e.clientY - b3State.lastY) * 0.008));
         b3State.lastX = e.clientX;
@@ -1852,12 +2067,12 @@
       }
     });
     window.addEventListener('pointerup', () => {
-      b3State.draggingPoint = false;
+      b3State.draggingVec = false;
       b3State.dragging3D = false;
     });
 
     // =========================================================================
-    // BAB 4: PERSAMAAN SCHRODINGER & PAKET GELOMBANG KUANTUM
+    // BAB 4: PERSAMAAN SCHRODINGER & SIFAT TURUNAN EKSPONENSIAL KOMPLEKS
     // =========================================================================
     const canvasB4 = document.getElementById('canvasBab4');
     const b4State = {
@@ -1869,13 +2084,22 @@
     };
 
     function updateB4UI() {
+      document.querySelectorAll('.b4-model-btn').forEach(btn => {
+        btn.className = btn.dataset.model === b4State.model
+          ? 'b4-model-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-violet-600 text-white shadow-sm transition'
+          : 'b4-model-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-[#F3EFE6] text-slate-700 hover:bg-slate-200 transition';
+      });
+
       document.getElementById('b4ValK').textContent = b4State.k.toFixed(1);
-      const texts = {
-        schrodinger: '<strong>Persamaan Schrödinger (i&#8463; &part;&Psi;/&part;t = -(&#8463;&sup2;/2m)&part;&sup2;&Psi;/&part;x&sup2;):</strong> Komponen <span class="text-blue-700 font-bold">Real (biru)</span> dan <span class="text-red-600 font-bold">Imajiner (merah)</span> berosilasi dengan selisih fase 90&deg;, sementara amplop probabilitas <span class="text-emerald-700 font-bold">|&Psi;|&sup2; (hijau)</span> bergerak mulus dan total probabilitasnya <strong>selalu kekal (1.000)</strong>!',
-        heat: '<strong>Tanpa Bilangan Imajiner i (&part;&Psi;/&part;t = D &part;&sup2;&Psi;/&part;x&sup2;):</strong> Persamaan berubah menjadi persamaan difusi panas. Gelombang tidak merambat, melainkan langsung meluruh rata dan total probabilitasnya <strong>menghilang menuju nol</strong>!',
-        realwave: '<strong>Gelombang Real Murni (&Psi; = A(x) cos(kx - &omega;t)):</strong> Rapat probabilitas <span class="font-mono-math">|&Psi;|&sup2; = A&sup2;cos&sup2;</span> memiliki titik-titik nol yang berosilasi naik-turun sehingga tidak mampu merepresentasikan partikel kuantum yang utuh, serta turunan waktu (<span class="font-mono-math">sin</span>) tidak sefase dengan turunan ruang kedua (<span class="font-mono-math">-cos</span>).'
-      };
-      document.getElementById('b4NarrativeBox').innerHTML = texts[b4State.model];
+      const narrEl = document.getElementById('b4NarrativeBox');
+
+      if (b4State.model === 'schrodinger') {
+        narrEl.innerHTML = `<strong>1. Persamaan Schrödinger (Dengan i):</strong> Bagian real <span class="font-mono-math text-blue-700">Re(&Psi;)</span> dan imajiner <span class="font-mono-math text-red-600">Im(&Psi;)</span> saling bertukar fase <span class="font-mono-math">90&deg;</span> saat merambat. Meskipun paket gelombang melebar (dispersi), luas di bawah amplop probabilitas <span class="font-mono-math">|&Psi;|&sup2;</span> tetap konstan <strong>1.000</strong>.`;
+      } else if (b4State.model === 'heat') {
+        narrEl.innerHTML = `<strong>2. Tanpa Bilangan Imajiner i (Difusi Panas):</strong> Tanpa faktor <span class="font-mono-math">i</span>, persamaan berubah menjadi <span class="font-mono-math">&part;&Psi;/&part;t = D &part;&sup2;&Psi;/&part;x&sup2;</span>. Osilasi cepat langsung teredam eksponensial dan amplitudo partikel <strong>meluruh habis menuju nol</strong>.`;
+      } else {
+        narrEl.innerHTML = `<strong>3. Gelombang Real Murni (cos):</strong> Jika <span class="font-mono-math">Im(&Psi;) = 0</span>, rapat probabilitas <span class="font-mono-math">&Psi;&sup2; = cos&sup2;(kx - &omega;t)</span> memiliki simpul nol yang terus berosilasi dan turunan waktunya (<span class="font-mono-math">sin</span>) tidak sefase dengan turunan ruang kedua (<span class="font-mono-math">-cos</span>).`;
+      }
     }
 
     function renderBab4() {
@@ -1884,153 +2108,142 @@
       const { ctx, w, h } = setup;
       ctx.clearRect(0, 0, w, h);
 
-      const padL = 44;
-      const padR = 24;
-      const plotW = w - padL - padR;
+      const midY = h * 0.54;
+      const ampPx = h * 0.30;
+      const xMin = -10;
+      const xMax = 10;
+      const sigma0 = 1.45;
+      const k0 = b4State.k * 1.4;
+      const t = b4State.t;
 
-      // Bagi menjadi dua area: Atas = Fungsi Gelombang Psi(x,t), Bawah = Rapat Probabilitas |Psi(x,t)|^2
-      const topCy = h * 0.34;
-      const topAmp = h * 0.22;
-      const botBaseY = h * 0.88;
-      const botAmp = h * 0.25;
+      // Legenda atas
+      ctx.font = 'bold 11px Inter, sans-serif';
+      ctx.fillStyle = '#1D4ED8';
+      ctx.fillText('— Re(Ψ)', 16, 22);
+      ctx.fillStyle = '#DC2626';
+      ctx.fillText('— Im(Ψ)', 84, 22);
+      if (b4State.showProb) {
+        ctx.fillStyle = '#7C3AED';
+        ctx.fillText('▒ Probabilitas |Ψ|²', 152, 22);
+      }
 
-      // Sumbu atas
-      drawArrow(ctx, padL, topCy, w - padR + 8, topCy, '#64748B', 1.4);
-      ctx.strokeStyle = '#64748B';
-      ctx.beginPath();
-      ctx.moveTo(padL, topCy - topAmp - 10);
-      ctx.lineTo(padL, topCy + topAmp + 10);
-      ctx.stroke();
-
-      ctx.font = 'bold 12px Inter, sans-serif';
-      ctx.fillStyle = '#1E293B';
-      ctx.fillText('Fungsi Gelombang Ψ(x, t)', padL + 8, 24);
-
-      // Sumbu bawah
-      drawArrow(ctx, padL, botBaseY, w - padR + 8, botBaseY, '#64748B', 1.4);
-      ctx.fillStyle = '#065F46';
-      ctx.fillText('Rapat Probabilitas |Ψ(x, t)|²', padL + 8, h * 0.61);
+      // Garis dasar sumbu x
+      drawArrow(ctx, 16, midY, w - 16, midY, '#94A3B8', 1.4);
 
       const N = 260;
-      const t = b4State.t;
-      const k = b4State.k * 2.2;
-      const omega = b4State.k * 1.4;
-
-      // Posisi pusat paket gelombang (melingkar agar terus terlihat di layar)
-      const x0 = b4State.model === 'heat' ? 0.35 : ((0.22 + t * 0.085) % 0.72);
-      const sigma0 = 0.095;
-
-      let totalProb = 0;
       const ptsRe = [];
       const ptsIm = [];
       const ptsProb = [];
+      let totalProbIntegral = 0;
+      const dx = (xMax - xMin) / N;
+
+      // Normalisasi awal agar integral |Psi|^2 dx = 1.000
+      const norm0 = 1 / Math.sqrt(sigma0 * Math.sqrt(Math.PI));
 
       for (let i = 0; i <= N; i++) {
-        const u = i / N; // 0..1 posisi ruang
-        const sx = padL + u * plotW;
+        const x = xMin + i * dx;
+        const px = 20 + (i / N) * (w - 40);
+
         let re = 0;
         let im = 0;
         let prob = 0;
 
         if (b4State.model === 'schrodinger') {
-          const env = Math.exp(-Math.pow(u - x0, 2) / (2 * sigma0 * sigma0));
-          const phase = k * (u - x0) * 6 - omega * t;
+          // Evolusi analitik paket gelombang Gaussian bebas (unitaris, integral |Psi|^2 = 1)
+          const vg = 0.85;
+          const xCenter = ((x - vg * t + 10) % 20 + 20) % 20 - 10;
+          const gamma = 0.16 * t; // parameter pelebaran dispersi
+          const denom = 1 + gamma * gamma;
+          const sigmaT = sigma0 * Math.sqrt(denom);
+
+          const env = (norm0 / Math.sqrt(Math.sqrt(denom))) * Math.exp(-(xCenter * xCenter) / (2 * sigmaT * sigmaT));
+          const chirp = (gamma * xCenter * xCenter) / (2 * sigmaT * sigmaT) - 0.5 * Math.atan(gamma);
+          const phase = k0 * x - 1.8 * t + chirp;
+
           re = env * Math.cos(phase);
           im = env * Math.sin(phase);
-          prob = re * re + im * im; // = env^2 (mulus & kekal!)
+          prob = env * env;
         } else if (b4State.model === 'heat') {
-          // Peluruhan difusi panas: melebar dan meluruh
-          const spread = Math.sqrt(sigma0 * sigma0 + t * 0.018);
-          const ampDecay = sigma0 / spread;
-          const env = ampDecay * Math.exp(-Math.pow(u - x0, 2) / (2 * spread * spread));
-          re = env * Math.exp(-t * 0.45);
+          // Persamaan difusi panas: meluruh cepat seiring waktu
+          const diff = 0.35 * t;
+          const sigmaT = Math.sqrt(sigma0 * sigma0 + 2 * diff);
+          const decay = Math.exp(-0.22 * k0 * t);
+          const env = norm0 * Math.sqrt(sigma0 / sigmaT) * decay * Math.exp(-(x * x) / (2 * sigmaT * sigmaT));
+
+          re = env * Math.cos(k0 * x);
           im = 0;
           prob = re * re;
         } else {
-          // Gelombang real murni cos saja
-          const env = Math.exp(-Math.pow(u - x0, 2) / (2 * sigma0 * sigma0));
-          const phase = k * (u - x0) * 6 - omega * t;
-          re = env * Math.cos(phase);
+          // Gelombang real murni tanpa komponen imajiner
+          const vg = 0.85;
+          const xCenter = ((x - vg * t + 10) % 20 + 20) % 20 - 10;
+          const env = norm0 * Math.sqrt(2) * Math.exp(-(xCenter * xCenter) / (2 * sigma0 * sigma0));
+          re = env * Math.cos(k0 * x - 1.8 * t);
           im = 0;
-          prob = re * re; // Berosilasi memiliki titik-titik nol!
+          prob = re * re;
         }
 
-        totalProb += prob;
-        ptsRe.push({ x: sx, y: topCy - re * topAmp });
-        ptsIm.push({ x: sx, y: topCy - im * topAmp });
-        ptsProb.push({ x: sx, y: botBaseY - prob * botAmp });
+        if (i < N) totalProbIntegral += prob * dx;
+
+        const scaleVis = 1.65;
+        ptsRe.push({ x: px, y: midY - re * scaleVis * ampPx });
+        ptsIm.push({ x: px, y: midY - im * scaleVis * ampPx });
+        ptsProb.push({ x: px, y: midY - prob * 2.1 * ampPx });
       }
 
-      // Normalisasi tampilan total probabilitas relatif terhadap t=0 paket standar
-      const refIntegral = N * sigma0 * Math.sqrt(Math.PI);
-      const normProb = totalProb / refIntegral;
-      document.getElementById('b4ReadoutT').textContent = `${t.toFixed(2)} s`;
-      document.getElementById('b4ReadoutProb').textContent = b4State.model === 'schrodinger'
-        ? '1.000 (Kekal)'
-        : `${normProb.toFixed(3)} (Tidak Kekal)`;
-
-      // Gambar kurva Probabilitas |Psi|^2 di panel bawah
+      // 1. Area probabilitas |Psi|^2
       if (b4State.showProb) {
         ctx.save();
-        ctx.fillStyle = 'rgba(5, 150, 105, 0.22)';
-        ctx.strokeStyle = '#059669';
-        ctx.lineWidth = 2.6;
+        ctx.fillStyle = 'rgba(124, 58, 237, 0.16)';
+        ctx.strokeStyle = '#7C3AED';
+        ctx.lineWidth = 1.8;
         ctx.beginPath();
-        ctx.moveTo(ptsProb[0].x, botBaseY);
+        ctx.moveTo(ptsProb[0].x, midY);
         ptsProb.forEach(p => ctx.lineTo(p.x, p.y));
-        ctx.lineTo(ptsProb[ptsProb.length - 1].x, botBaseY);
+        ctx.lineTo(ptsProb[ptsProb.length - 1].x, midY);
         ctx.closePath();
         ctx.fill();
 
         ctx.beginPath();
-        ptsProb.forEach((p, idx) => {
-          if (idx === 0) ctx.moveTo(p.x, p.y);
-          else ctx.lineTo(p.x, p.y);
-        });
+        ptsProb.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
         ctx.stroke();
         ctx.restore();
       }
 
-      // Gambar kurva Im(Psi) jika model Schrodinger
-      if (b4State.model === 'schrodinger') {
-        ctx.strokeStyle = '#DC2626';
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ptsIm.forEach((p, idx) => {
-          if (idx === 0) ctx.moveTo(p.x, p.y);
-          else ctx.lineTo(p.x, p.y);
-        });
-        ctx.stroke();
-      }
-
-      // Gambar kurva Re(Psi)
-      ctx.strokeStyle = '#1D4ED8';
-      ctx.lineWidth = 2.6;
+      // 2. Kurva Im(Psi) (Merah)
+      ctx.strokeStyle = '#DC2626';
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ptsRe.forEach((p, idx) => {
-        if (idx === 0) ctx.moveTo(p.x, p.y);
-        else ctx.lineTo(p.x, p.y);
-      });
+      ptsIm.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
       ctx.stroke();
 
-      // Legenda kecil di pojok kanan atas kanvas
-      ctx.font = 'bold 11px Inter, sans-serif';
-      ctx.fillStyle = '#1D4ED8';
-      ctx.fillText('— Re(Ψ)', w - 155, 24);
+      // 3. Kurva Re(Psi) (Biru)
+      ctx.strokeStyle = '#1D4ED8';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ptsRe.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+      ctx.stroke();
+
+      // Pembaruan angka readout kuantum
+      document.getElementById('b4ReadoutT').textContent = `${t.toFixed(2)} s`;
+      const probEl = document.getElementById('b4ReadoutProb');
       if (b4State.model === 'schrodinger') {
-        ctx.fillStyle = '#DC2626';
-        ctx.fillText('— Im(Ψ)', w - 85, 24);
+        probEl.textContent = `${totalProbIntegral.toFixed(3)} (Kekal)`;
+        probEl.className = 'font-mono-math font-bold text-emerald-400 text-right';
+      } else if (b4State.model === 'heat') {
+        probEl.textContent = `${totalProbIntegral.toFixed(3)} (Meluruh!)`;
+        probEl.className = 'font-mono-math font-bold text-rose-400 text-right';
+      } else {
+        probEl.textContent = `${totalProbIntegral.toFixed(3)} (Berubah-ubah)`;
+        probEl.className = 'font-mono-math font-bold text-amber-300 text-right';
       }
     }
 
+    // Event Bab 4
     document.querySelectorAll('.b4-model-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         b4State.model = btn.dataset.model;
         b4State.t = 0;
-        document.querySelectorAll('.b4-model-btn').forEach(b => {
-          b.className = 'b4-model-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#F3EFE6] text-slate-700 hover:bg-slate-200 transition';
-        });
-        btn.className = 'b4-model-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-violet-600 text-white shadow-sm transition';
         updateB4UI();
       });
     });
@@ -2053,7 +2266,7 @@
       b4State.showProb = e.target.checked;
     });
 
-    // Interaksi tap/klik untuk menampilkan/menyembunyikan terjemahan kutipan Dyson
+    // Toggle terjemahan kutipan Dyson saat di-tap / diklik
     const dysonCard = document.getElementById('dysonQuoteCard');
     if (dysonCard) {
       dysonCard.addEventListener('click', () => {
@@ -2095,22 +2308,23 @@
         }
         renderBab2();
       } else if (activeTab === 'bab3') {
-        const diff = b3State.targetAngle - b3State.animAngle;
-        if (Math.abs(diff) > 0.001) {
-          b3State.animAngle += diff * Math.min(1, dt * 10);
-        } else {
-          b3State.animAngle = b3State.targetAngle;
-        }
-        if (b3State.autoRot && b3State.submode === 'rot') {
-          b3State.autoTimer += dt;
-          if (b3State.autoTimer >= 1.2) {
-            b3State.autoTimer = 0;
-            b3State.step += 1;
-            b3State.targetAngle = b3State.step * (Math.PI / 2);
-            updateB3UI();
+        if (b3State.submode === 'rot') {
+          const diff = b3State.targetAngle - b3State.animAngle;
+          if (Math.abs(diff) > 0.001) {
+            b3State.animAngle += diff * Math.min(1, dt * 10);
+          } else {
+            b3State.animAngle = b3State.targetAngle;
           }
-        }
-        if (b3State.playingWave && b3State.submode !== 'rot') {
+          if (b3State.autoRot) {
+            b3State.autoRotTimer += dt;
+            if (b3State.autoRotTimer >= 1.2) {
+              b3State.autoRotTimer = 0;
+              b3State.step += 1;
+              b3State.targetAngle = b3State.step * (Math.PI / 2);
+              updateB3UI();
+            }
+          }
+        } else if (b3State.playingEuler) {
           b3State.angleX += dt * 1.4;
           if (b3State.angleX > Math.PI * 4) b3State.angleX = 0;
           updateB3UI();
@@ -2118,7 +2332,7 @@
         renderBab3();
       } else if (activeTab === 'bab4') {
         if (b4State.playing) {
-          b4State.t += dt;
+          b4State.t += dt * 1.1;
         }
         renderBab4();
       }
@@ -2126,7 +2340,8 @@
       requestAnimationFrame(mainLoop);
     }
 
-    // Inisialisasi awal semua UI & mulai loop
+    // Inisialisasi awal semua bab
+    b1State.animProgress = 1;
     updateB1UI();
     updateB2UI();
     updateB3UI();
